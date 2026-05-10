@@ -1,0 +1,1935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virtual Lab - 4D Bioprinting Learning Platform</title>
+  <link rel="icon" href="data:," />
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap");
+
+    :root {
+      --bg: #f4fbfc;
+      --surface: rgba(255, 255, 255, 0.92);
+      --primary: #0f5ea8;
+      --primary-deep: #083f73;
+      --teal: #16a4a4;
+      --teal-soft: #dff8f6;
+      --ink: #163047;
+      --muted: #5d7588;
+      --line: rgba(15, 94, 168, 0.14);
+      --shadow: 0 18px 45px rgba(12, 68, 118, 0.12);
+      --radius: 20px;
+      --success: #22c55e;
+      --warning: #f97316;
+      --error: #ef4444;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "Roboto", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(22, 164, 164, 0.12), transparent 26%),
+        radial-gradient(circle at top right, rgba(15, 94, 168, 0.1), transparent 28%),
+        linear-gradient(180deg, #f8feff 0%, var(--bg) 42%, #eff9fb 100%);
+      line-height: 1.7;
+    }
+
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--teal), var(--primary));
+      z-index: 1200;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1100;
+      backdrop-filter: blur(16px);
+      background: rgba(244, 251, 252, 0.86);
+      border-bottom: 1px solid rgba(15, 94, 168, 0.08);
+    }
+
+    .header-inner, main {
+      width: min(calc(100% - 2rem), var(--max));
+      margin: 0 auto;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.9rem 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .brand-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--primary), var(--teal));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font: 700 1rem "Poppins", sans-serif;
+      box-shadow: 0 10px 30px rgba(15, 94, 168, 0.25);
+    }
+
+    .brand-copy p {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .brand-copy span {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .nav a {
+      padding: 0.62rem 0.9rem;
+      border-radius: 999px;
+      color: var(--primary);
+      background: rgba(15, 94, 168, 0.08);
+      font-weight: 600;
+    }
+
+    main { padding: 2rem 0 3rem; }
+
+    h1, h2, h3, h4 {
+      font-family: "Poppins", sans-serif;
+      line-height: 1.2;
+      margin: 0 0 0.8rem;
+    }
+
+    h1 { font-size: clamp(2rem, 4vw, 3.25rem); }
+    h2 { font-size: clamp(1.55rem, 2.6vw, 2.25rem); }
+    h3 { font-size: 1.2rem; }
+    p { color: var(--muted); margin: 0 0 1rem; }
+    ul, ol { color: var(--muted); margin: 0.75rem 0 0; padding-left: 1.2rem; }
+
+    .hero {
+      text-align: center;
+      margin: 0 auto 2rem;
+      padding: 1.5rem 0 0.5rem;
+    }
+
+    .hero p {
+      max-width: 82ch;
+      margin-left: auto;
+      margin-right: auto;
+      font-size: 1.06rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      padding: 0.45rem 0.8rem;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      color: var(--primary-deep);
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.85rem 1.1rem;
+      border: 0;
+      border-radius: 999px;
+      font-family: "Poppins", sans-serif;
+      font-weight: 700;
+      min-height: 44px;
+      transition: 0.2s ease;
+    }
+
+    .button:hover { transform: translateY(-2px); }
+    .button.primary { color: #fff; background: linear-gradient(135deg, var(--primary), var(--teal)); }
+    .button.secondary { color: var(--primary); background: rgba(15, 94, 168, 0.08); }
+    .button.ghost { color: var(--primary-deep); background: #fff; border: 1px solid var(--line); }
+
+    .lab-nav {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 1.5rem 0 2rem;
+    }
+
+    .lab-nav button {
+      padding: 0.7rem 1rem;
+      border: 2px solid rgba(15, 94, 168, 0.18);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.82);
+      color: var(--primary);
+      font-family: "Poppins", sans-serif;
+      font-weight: 700;
+      transition: 0.25s ease;
+    }
+
+    .lab-nav button.active,
+    .lab-nav button:hover {
+      background: linear-gradient(135deg, var(--primary), var(--teal));
+      color: white;
+      border-color: transparent;
+      box-shadow: 0 14px 28px rgba(15, 94, 168, 0.18);
+    }
+
+    .lab-module { display: none; animation: fadeIn 0.35s ease; }
+    .lab-module.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .module-card, .info-card, .interactive-tool, .experiment, .progress-item {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .module-card { padding: 2rem; margin-bottom: 1.5rem; }
+
+    .module-intro {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 1.2rem;
+      align-items: stretch;
+      margin-bottom: 1.4rem;
+    }
+
+    .info-card {
+      padding: 1.2rem;
+      box-shadow: none;
+      border-color: var(--line);
+      background: rgba(255, 255, 255, 0.78);
+    }
+
+    .info-card strong { color: var(--primary-deep); }
+
+    .experiment {
+      background: rgba(22, 164, 164, 0.08);
+      border: 2px solid rgba(22, 164, 164, 0.24);
+      box-shadow: none;
+      padding: 1.25rem;
+      margin: 1.25rem 0;
+    }
+
+    .step-list { display: grid; gap: 0.85rem; margin-top: 1rem; }
+
+    .step {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.85rem;
+      padding: 1rem;
+      background: linear-gradient(135deg, rgba(15, 94, 168, 0.05), rgba(22, 164, 164, 0.05));
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+    }
+
+    .step-number {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--teal));
+      font-family: "Poppins", sans-serif;
+      font-weight: 700;
+    }
+
+    .step strong { color: var(--primary-deep); display: block; }
+
+    .interactive-tool {
+      background: linear-gradient(135deg, rgba(225, 247, 249, 0.8), rgba(255, 255, 255, 0.95));
+      border-color: var(--line);
+      box-shadow: none;
+      padding: 1.5rem;
+      margin: 1.2rem 0;
+    }
+
+    .interactive-tool label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .interactive-tool input {
+      width: 100%;
+      padding: 0.7rem;
+      margin-bottom: 1rem;
+      border: 1px solid rgba(15, 94, 168, 0.22);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .grid-2, .grid-3, .metrics-grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .grid-2, .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .metric {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--primary);
+      border-radius: 14px;
+      padding: 1rem;
+    }
+
+    .metric strong {
+      display: block;
+      font: 700 1.35rem "Poppins", sans-serif;
+      color: var(--primary-deep);
+      margin-top: 0.3rem;
+    }
+
+    .feedback {
+      display: none;
+      padding: 1rem;
+      border-radius: 14px;
+      border-left: 4px solid var(--primary);
+      background: rgba(15, 94, 168, 0.08);
+      color: var(--muted);
+      margin-top: 1rem;
+    }
+
+    .feedback.show { display: block; }
+    .feedback.success { background: rgba(34, 197, 94, 0.1); border-left-color: var(--success); }
+    .feedback.warning { background: rgba(249, 115, 22, 0.1); border-left-color: var(--warning); }
+    .feedback.error { background: rgba(239, 68, 68, 0.1); border-left-color: var(--error); }
+
+    .learning-tip {
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.1), rgba(249, 115, 22, 0.05));
+      border: 1px solid rgba(249, 115, 22, 0.25);
+      border-left: 4px solid var(--warning);
+      border-radius: 14px;
+      padding: 1rem;
+      margin: 1rem 0;
+    }
+
+    .lab-workspace {
+      background: linear-gradient(180deg, #f0f9fb 0%, #e8f4f7 50%, #dbeef2 100%);
+      border: 1px solid rgba(15, 94, 168, 0.12);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      margin: 1.35rem 0;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.04);
+      min-height: 340px;
+      overflow: hidden;
+    }
+
+    .equipment-container {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 2rem;
+      flex-wrap: wrap;
+      min-height: 290px;
+    }
+
+    .station {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.85rem;
+      min-width: 110px;
+    }
+
+    .station-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .material-rack {
+      display: grid;
+      gap: 0.75rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .material-vial {
+      width: 62px;
+      height: 86px;
+      border: 2px solid rgba(150, 100, 50, 0.8);
+      border-radius: 8px;
+      position: relative;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+      transition: 0.2s ease;
+    }
+
+    .material-vial:hover, .material-vial.selected {
+      transform: translateY(-3px);
+      border-color: var(--teal);
+    }
+
+    .material-vial::before {
+      content: "";
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 42px;
+      height: 10px;
+      background: #806b55;
+      border-radius: 50% 50% 0 0;
+    }
+
+    .material-label {
+      position: absolute;
+      bottom: 10px;
+      left: 7px;
+      right: 7px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: rgba(70, 45, 20, 0.85);
+      text-align: center;
+      line-height: 1.1;
+    }
+
+    .beaker {
+      width: 120px;
+      height: 140px;
+      background: linear-gradient(135deg, rgba(200, 220, 255, 0.78), rgba(150, 200, 255, 0.52));
+      border: 2px solid rgba(100, 150, 200, 0.8);
+      border-radius: 0 0 14px 14px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: -2px 4px 8px rgba(0, 0, 0, 0.16);
+    }
+
+    .liquid-level {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 0;
+      background: rgba(100, 180, 220, 0.58);
+      border-radius: 0 0 12px 12px;
+      transition: height 0.45s ease, background 0.25s ease;
+    }
+
+    .petri-dish {
+      width: 112px;
+      height: 86px;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.9), rgba(220, 240, 255, 0.72));
+      border: 2px solid rgba(150, 180, 200, 0.8);
+      border-radius: 50%;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+    }
+
+    .cell-dot {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: rgba(19, 112, 175, 0.62);
+      border-radius: 50%;
+    }
+
+    .incubator {
+      width: 126px;
+      height: 144px;
+      background: linear-gradient(to right, #2c3e50, #34495e);
+      border: 3px solid #1a252f;
+      border-radius: 10px;
+      position: relative;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.32);
+    }
+
+    .incubator-door {
+      position: absolute;
+      inset: 9px;
+      background: linear-gradient(135deg, rgba(100, 150, 200, 0.5), rgba(80, 130, 180, 0.38));
+      border: 2px solid rgba(150, 180, 220, 0.6);
+      border-radius: 7px;
+    }
+
+    .incubator-handle {
+      position: absolute;
+      right: -12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 10px;
+      height: 32px;
+      background: #1a252f;
+      border-radius: 5px;
+    }
+
+    .status-light {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 9px;
+      height: 9px;
+      background: #e74c3c;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #e74c3c;
+      animation: blink 1.5s infinite;
+    }
+
+    .status-light.active {
+      background: #27ae60;
+      box-shadow: 0 0 8px #27ae60;
+      animation: none;
+    }
+
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0.35; }
+    }
+
+    .pipette-visual {
+      width: 18px;
+      height: 144px;
+      background: linear-gradient(90deg, rgba(220, 220, 220, 0.9), rgba(170, 170, 170, 0.85), rgba(220, 220, 220, 0.9));
+      border: 1px solid rgba(100, 100, 100, 0.65);
+      border-radius: 9px;
+      position: relative;
+    }
+
+    .pipette-tip {
+      position: absolute;
+      bottom: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 9px;
+      height: 20px;
+      background: linear-gradient(90deg, #c9d8e6, #9eb8cf);
+      border: 1px solid #7890a3;
+      border-radius: 0 0 4px 4px;
+    }
+
+    .pipette-plunger {
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 18px;
+      background: #ff6b6b;
+      border-radius: 4px;
+      transition: top 0.25s ease;
+    }
+
+    .well-plate {
+      display: grid;
+      grid-template-columns: repeat(3, 42px);
+      gap: 0.55rem;
+      padding: 1rem;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #eef7fb, #d9ecf3);
+      border: 1px solid var(--line);
+    }
+
+    .well {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fff, #cde0ea);
+      border: 1px solid rgba(15, 94, 168, 0.18);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .well-fill {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 0;
+      background: rgba(15, 94, 168, 0.42);
+      transition: height 0.35s ease;
+    }
+
+    .bioprinter {
+      width: 150px;
+      height: 166px;
+      background: linear-gradient(to right, #2c3e50, #34495e);
+      border: 3px solid #1a252f;
+      border-radius: 10px;
+      position: relative;
+    }
+
+    .printer-head {
+      position: absolute;
+      top: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 82px;
+      height: 42px;
+      background: linear-gradient(180deg, #555, #333);
+      border: 2px solid #111;
+      border-radius: 5px;
+      transition: left 0.16s ease;
+    }
+
+    .nozzle {
+      position: absolute;
+      bottom: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 7px;
+      height: 15px;
+      background: linear-gradient(90deg, #daa520, #b8860b);
+      border-radius: 0 0 3px 3px;
+    }
+
+    .print-platform {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 108px;
+      height: 10px;
+      background: linear-gradient(180deg, #666, #444);
+      border: 2px solid #222;
+      border-radius: 3px;
+    }
+
+    .scaffold-3d {
+      width: 124px;
+      min-height: 128px;
+      display: flex;
+      flex-direction: column-reverse;
+      justify-content: flex-start;
+      gap: 4px;
+      perspective: 700px;
+    }
+
+    .scaffold-layer {
+      border: 2px solid rgba(60, 110, 160, 0.8);
+      border-radius: 5px;
+      min-height: 18px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+      transform: rotateX(55deg);
+      transform-origin: center;
+    }
+
+    .layer-chip {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 0.7rem;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 0.75rem;
+      margin-top: 0.6rem;
+    }
+
+    .layer-color {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+    }
+
+    .lab-bench {
+      width: 100%;
+      height: 20px;
+      background: linear-gradient(180deg, #8b7355, #6b5344);
+      border-top: 2px solid #9b8365;
+      margin-top: 1.2rem;
+      border-radius: 2px;
+    }
+
+    .progress-tracker {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .progress-item {
+      padding: 1rem;
+      text-align: center;
+      border: 2px solid rgba(15, 94, 168, 0.12);
+      box-shadow: none;
+    }
+
+    .progress-item.completed {
+      background: rgba(34, 197, 94, 0.1);
+      border-color: rgba(34, 197, 94, 0.8);
+    }
+
+    .progress-item .status {
+      font-size: 1.45rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .to-top {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      width: 48px;
+      height: 48px;
+      border: 0;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--teal));
+      color: white;
+      font-size: 1.2rem;
+      box-shadow: 0 14px 28px rgba(15, 94, 168, 0.25);
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.25s ease;
+      z-index: 1000;
+    }
+
+    .to-top.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    @media (max-width: 1080px) {
+      .module-intro, .grid-2, .metrics-grid { grid-template-columns: 1fr; }
+      .progress-tracker { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 760px) {
+      .header-inner { align-items: flex-start; flex-direction: column; }
+      .module-card { padding: 1.1rem; }
+      .grid-3, .progress-tracker { grid-template-columns: 1fr; }
+      .step { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-badge">LAB</div>
+        <div class="brand-copy">
+          <p>Virtual Lab</p>
+          <span>4D bioprinting practice platform</span>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Page navigation">
+        <a href="index.html">Back to Main</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="pill">Virtual Laboratory</div>
+      <h1>Perform Guided 4D Bioprinting Experiments</h1>
+      <p>
+        This lab turns scaffold design into an interactive workflow. You will prepare a bioink, manage cells, practice pipetting,
+        tune a bioprinter, assemble an osteochondral scaffold, and answer safety decisions.
+      </p>
+    </section>
+
+    <div class="lab-nav">
+      <button class="lab-button active" type="button" data-module="bioink-prep">Bioink Preparation</button>
+      <button class="lab-button" type="button" data-module="cell-culture-exp">Cell Culture</button>
+      <button class="lab-button" type="button" data-module="pipetting-practice">Pipetting Practice</button>
+      <button class="lab-button" type="button" data-module="printing-sim">Printing Simulator</button>
+      <button class="lab-button" type="button" data-module="scaffold-assembly">Scaffold Assembly</button>
+      <button class="lab-button" type="button" data-module="safety-scenario">Safety Challenge</button>
+    </div>
+
+    <section id="bioink-prep" class="lab-module active">
+      <div class="module-card">
+        <div class="module-intro">
+          <div>
+            <h2>Experiment 1: Prepare a Bioink</h2>
+            <p>
+              A bioink must be printable, gentle to cells, and able to form a stable scaffold after deposition.
+              Choose a hydrogel base, set cell density, add growth factors, mix, incubate, and test the formulation.
+            </p>
+          </div>
+          <div class="info-card">
+            <strong>Learning target:</strong>
+            <p>Connect material selection to cell viability, crosslinking, and tissue-specific signaling.</p>
+            <strong>Scientific note:</strong>
+            <p>Alginate prints well but needs bioactive cues; collagen is cell-friendly but softer; PEGDA is tunable; hyaluronic acid supports cartilage-like environments.</p>
+          </div>
+        </div>
+
+        <div class="lab-workspace">
+          <div class="equipment-container">
+            <div class="station">
+              <div class="station-title">Material Rack</div>
+              <div class="material-rack">
+                <button class="material-vial" type="button" data-material="alginate" style="background: linear-gradient(135deg, rgba(170, 214, 113, 0.85), rgba(130, 188, 84, 0.8));"><span class="material-label">Alginate</span></button>
+                <button class="material-vial" type="button" data-material="collagen" style="background: linear-gradient(135deg, rgba(220, 135, 178, 0.85), rgba(190, 92, 143, 0.8));"><span class="material-label">Collagen</span></button>
+                <button class="material-vial" type="button" data-material="pegda" style="background: linear-gradient(135deg, rgba(100, 180, 230, 0.85), rgba(70, 148, 205, 0.8));"><span class="material-label">PEGDA</span></button>
+                <button class="material-vial" type="button" data-material="ha" style="background: linear-gradient(135deg, rgba(225, 210, 100, 0.85), rgba(190, 176, 65, 0.8));"><span class="material-label">HA</span></button>
+              </div>
+            </div>
+
+            <div class="station">
+              <div class="station-title">Mixing Beaker</div>
+              <div class="beaker"><div class="liquid-level" id="liquid-fill"></div></div>
+              <button class="button secondary" type="button" id="mixBioink">Mix</button>
+            </div>
+
+            <div class="station">
+              <div class="station-title">37 C Incubator</div>
+              <div class="incubator">
+                <div class="incubator-door"></div>
+                <div class="incubator-handle"></div>
+                <div class="status-light" id="incubator-status"></div>
+              </div>
+              <button class="button secondary" type="button" id="incubateBioink">Incubate</button>
+            </div>
+
+            <div class="station">
+              <div class="station-title">Test Dish</div>
+              <div class="petri-dish" id="test-dish"></div>
+              <button class="button secondary" type="button" id="testBioink">Test</button>
+            </div>
+          </div>
+          <div class="lab-bench"></div>
+        </div>
+
+        <div class="experiment">
+          <h3>Procedure</h3>
+          <div class="step-list">
+            <div class="step"><span class="step-number">1</span><div><strong>Select the base hydrogel.</strong> Choose a material that matches the target tissue.</div></div>
+            <div class="step"><span class="step-number">2</span><div><strong>Set cell density.</strong> Low density slows tissue formation; high density increases nutrient demand.</div></div>
+            <div class="step"><span class="step-number">3</span><div><strong>Add growth factors carefully.</strong> TGF-beta supports cartilage, BMP-2 supports bone, and VEGF supports vascularization.</div></div>
+            <div class="step"><span class="step-number">4</span><div><strong>Mix and incubate.</strong> Mixing distributes cells and cues; incubation represents gel activation.</div></div>
+            <div class="step"><span class="step-number">5</span><div><strong>Test the formulation.</strong> A useful bioink protects cells and holds a deposited shape.</div></div>
+          </div>
+        </div>
+
+        <div class="interactive-tool">
+          <h3>Bioink Controls</h3>
+          <label for="cell-density">Cell Density: <span id="cell-density-value">20</span> million cells/mL</label>
+          <input type="range" id="cell-density" min="0" max="100" value="20" />
+
+          <div class="grid-3">
+            <label><input type="checkbox" value="tgf" /> TGF-beta for cartilage matrix</label>
+            <label><input type="checkbox" value="bmp" /> BMP-2 for bone formation</label>
+            <label><input type="checkbox" value="vegf" /> VEGF for vessel ingrowth</label>
+          </div>
+
+          <div id="bioink-feedback" class="feedback show">Select a material to begin your formulation.</div>
+        </div>
+
+        <div class="learning-tip">
+          <strong>Design hint:</strong> For osteochondral scaffolds, do not mix every signal everywhere. Put cartilage cues near cartilage and bone cues near bone.
+        </div>
+
+        <button class="button ghost" type="button" id="resetBioink">Start Over</button>
+      </div>
+    </section>
+
+    <section id="cell-culture-exp" class="lab-module">
+      <div class="module-card">
+        <div class="module-intro">
+          <div>
+            <h2>Experiment 2: Maintain a Cell Culture</h2>
+            <p>Manage the culture over seven virtual days by feeding, observing, passaging, and avoiding overcrowding.</p>
+          </div>
+          <div class="info-card">
+            <strong>Learning target:</strong>
+            <p>Understand how media changes, confluence, and passaging affect cell health.</p>
+            <strong>Accuracy note:</strong>
+            <p>Real cell culture requires sterile technique, controlled temperature, CO2, humidity, and contamination checks.</p>
+          </div>
+        </div>
+
+        <div class="lab-workspace">
+          <div class="equipment-container">
+            <div class="station">
+              <div class="station-title">Incubator</div>
+              <div class="incubator"><div class="incubator-door"></div><div class="incubator-handle"></div><div class="status-light active"></div></div>
+            </div>
+
+            <div class="station">
+              <div class="station-title">Culture Day <span id="culture-day">1</span></div>
+              <div class="grid-2" style="gap:0.75rem;">
+                <div class="petri-dish culture-dish"></div>
+                <div class="petri-dish culture-dish"></div>
+                <div class="petri-dish culture-dish"></div>
+                <div class="petri-dish culture-dish"></div>
+              </div>
+              <p>Health: <strong id="culture-health">100</strong>% | Density: <strong id="culture-density">1.0</strong>M</p>
+            </div>
+
+            <div class="station">
+              <div class="station-title">Microscope</div>
+              <div class="petri-dish" id="microscope-view"></div>
+              <button class="button secondary" type="button" id="observeCulture">Observe</button>
+            </div>
+          </div>
+          <div class="lab-bench"></div>
+        </div>
+
+        <div class="experiment">
+          <h3>Daily Culture Logic</h3>
+          <div class="step-list">
+            <div class="step"><span class="step-number">1</span><div><strong>Observe first.</strong> Check attachment, morphology, density, and contamination.</div></div>
+            <div class="step"><span class="step-number">2</span><div><strong>Feed when nutrients are depleted.</strong> Fresh media supports metabolism.</div></div>
+            <div class="step"><span class="step-number">3</span><div><strong>Passage before overcrowding.</strong> Overconfluent cells become stressed.</div></div>
+            <div class="step"><span class="step-number">4</span><div><strong>Advance the day.</strong> Cells respond over time.</div></div>
+          </div>
+        </div>
+
+        <div class="interactive-tool">
+          <h3>Daily Actions</h3>
+          <div class="grid-2">
+            <button class="button primary culture-action" type="button" data-action="feed">Feed Cells</button>
+            <button class="button primary culture-action" type="button" data-action="rest">Leave Undisturbed</button>
+            <button class="button primary culture-action" type="button" data-action="passage">Passage Culture</button>
+            <button class="button primary culture-action" type="button" data-action="observe">Record Observation</button>
+          </div>
+          <button class="button secondary" type="button" id="nextCultureDay" style="width:100%;margin-top:1rem;">Next Day</button>
+          <div id="culture-feedback" class="feedback"></div>
+        </div>
+
+        <h3>Culture Log</h3>
+        <div id="culture-log" class="info-card" style="max-height:250px;overflow:auto;"></div>
+        <button class="button ghost" type="button" id="resetCulture" style="margin-top:1rem;">Start New Culture</button>
+      </div>
+    </section>
+
+    <section id="pipetting-practice" class="lab-module">
+      <div class="module-card">
+        <div class="module-intro">
+          <div>
+            <h2>Experiment 3: Pipetting Practice</h2>
+            <p>Set the pipette and transfer exactly 100 microliters into the center well.</p>
+          </div>
+          <div class="info-card">
+            <strong>Learning target:</strong>
+            <p>Practice precision and see how small volume errors affect experimental reproducibility.</p>
+          </div>
+        </div>
+
+        <div class="lab-workspace">
+          <div class="equipment-container">
+            <div class="station">
+              <div class="station-title">Pipette</div>
+              <div class="pipette-visual"><div class="pipette-plunger" id="pipette-plunger"></div><div class="pipette-tip"></div></div>
+            </div>
+            <div class="station">
+              <div class="station-title">Well Plate</div>
+              <div class="well-plate">
+                <div class="well"><div class="well-fill"></div></div>
+                <div class="well"><div class="well-fill"></div></div>
+                <div class="well"><div class="well-fill"></div></div>
+                <div class="well"><div class="well-fill"></div></div>
+                <div class="well"><div class="well-fill" id="target-well-fill"></div></div>
+                <div class="well"><div class="well-fill"></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="lab-bench"></div>
+        </div>
+
+        <div class="interactive-tool">
+          <h3>Transfer Challenge</h3>
+          <label for="pipette-volume">Set Pipette Volume: <span id="pipette-vol-display">100 microliters</span></label>
+          <input type="range" id="pipette-volume" min="0" max="200" value="100" />
+          <button class="button primary" type="button" id="executePipette" style="width:100%;">Pipette Into Well</button>
+          <div id="pipette-result" class="feedback"></div>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric"><span>Total Attempts</span><strong id="pipette-attempts">0</strong></div>
+          <div class="metric"><span>Best Score</span><strong id="pipette-best-score">0%</strong></div>
+        </div>
+
+        <button class="button ghost" type="button" id="resetPipette" style="margin-top:1rem;">Reset Scores</button>
+      </div>
+    </section>
+
+    <section id="printing-sim" class="lab-module">
+      <div class="module-card">
+        <div class="module-intro">
+          <div>
+            <h2>Experiment 4: 3D Bioprinting Simulator</h2>
+            <p>Temperature, speed, pressure, and layer height influence cell viability, filament continuity, and shape fidelity.</p>
+          </div>
+          <div class="info-card">
+            <strong>Learning target:</strong>
+            <p>Predict print quality from bioprinting parameters before starting a real print.</p>
+          </div>
+        </div>
+
+        <div class="lab-workspace">
+          <div class="equipment-container" style="gap:4rem;">
+            <div class="station">
+              <div class="station-title">Bioprinter</div>
+              <div class="bioprinter">
+                <div class="printer-head" id="printer-head"><div class="nozzle"></div></div>
+                <div class="print-platform"></div>
+              </div>
+              <button class="button primary" type="button" id="startPrint">Start Printing</button>
+            </div>
+
+            <div class="station">
+              <div class="station-title">Printed Scaffold</div>
+              <div class="scaffold-3d" id="printed-scaffold"></div>
+              <p>Progress: <strong id="print-progress">0</strong>%</p>
+            </div>
+          </div>
+          <div class="lab-bench"></div>
+        </div>
+
+        <div class="interactive-tool">
+          <h3>Printer Control Panel</h3>
+          <div class="grid-2">
+            <div>
+              <label for="print-temp">Temperature: <span id="temp-val">25</span> C</label>
+              <input type="range" id="print-temp" min="15" max="35" value="25" />
+
+              <label for="print-speed">Nozzle Speed: <span id="speed-val">15</span> mm/min</label>
+              <input type="range" id="print-speed" min="5" max="40" value="15" />
+            </div>
+
+            <div>
+              <label for="print-pressure">Nozzle Pressure: <span id="pressure-val">50</span>%</label>
+              <input type="range" id="print-pressure" min="20" max="100" value="50" />
+
+              <label for="layer-height">Layer Height: <span id="layer-val">0.10</span> mm</label>
+              <input type="range" id="layer-height" min="0.05" max="0.3" step="0.05" value="0.1" />
+            </div>
+          </div>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric"><span>Cell Viability</span><strong id="metric-viability">-</strong></div>
+          <div class="metric"><span>Structure Accuracy</span><strong id="metric-accuracy">-</strong></div>
+          <div class="metric"><span>Print Quality</span><strong id="metric-quality">-</strong></div>
+          <div class="metric"><span>Overall Score</span><strong id="metric-score">-/100</strong></div>
+        </div>
+
+        <div id="print-feedback" class="feedback"></div>
+        <button class="button ghost" type="button" id="resetPrint" style="margin-top:1rem;">New Print Job</button>
+      </div>
+    </section>
+
+    <section id="scaffold-assembly" class="lab-module">
+      <div class="module-card">
+        <div class="module-intro">
+          <div>
+            <h2>Experiment 5: Assemble an Osteochondral Scaffold</h2>
+            <p>Build from bottom to top: bone support, transition region, cartilage matrix, and optional vascular channels.</p>
+          </div>
+          <div class="info-card">
+            <strong>Design note:</strong>
+            <p>A good design separates cartilage and bone cues while still allowing integration between layers.</p>
+          </div>
+        </div>
+
+        <div class="lab-workspace">
+          <div class="equipment-container">
+            <div class="station">
+              <div class="station-title">Scaffold Preview</div>
+              <div class="scaffold-3d" id="assembly-preview"></div>
+            </div>
+          </div>
+          <div class="lab-bench"></div>
+        </div>
+
+        <div class="interactive-tool">
+          <h3>Add Layers From Bottom to Top</h3>
+          <div class="grid-2">
+            <button class="button secondary layer-button" type="button" data-layer="pcl">PCL base: mechanical support</button>
+            <button class="button secondary layer-button" type="button" data-layer="alginate">Alginate + BMP-2: bone cue</button>
+            <button class="button secondary layer-button" type="button" data-layer="interface">Gradient interface: stress transition</button>
+            <button class="button secondary layer-button" type="button" data-layer="collagen">Collagen + TGF-beta: cartilage matrix</button>
+            <button class="button secondary layer-button" type="button" data-layer="ha">Hyaluronic acid: hydrated cartilage support</button>
+            <button class="button secondary layer-button" type="button" data-layer="vascular">Vascular channels: nutrient entry</button>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h3>Your Scaffold Structure</h3>
+          <div id="layers-list"><p>No layers added yet. Start with a bone-facing support layer.</p></div>
+        </div>
+
+        <button class="button primary" type="button" id="evaluateScaffold" style="width:100%;margin-top:1rem;">Test Scaffold Properties</button>
+        <div id="scaffold-feedback" class="feedback"></div>
+        <button class="button ghost" type="button" id="resetScaffold" style="margin-top:1rem;">Redesign Scaffold</button>
+      </div>
+    </section>
+
+    <section id="safety-scenario" class="lab-module">
+      <div class="module-card">
+        <div class="module-intro">
+          <div>
+            <h2>Experiment 6: Lab Safety Challenge</h2>
+            <p>Choose the safest action for each scenario and learn the reason behind the answer.</p>
+          </div>
+          <div class="info-card">
+            <strong>Safety principle:</strong>
+            <p>Protect the person first, contain the hazard second, then clean and document the incident.</p>
+          </div>
+        </div>
+
+        <div class="experiment">
+          <h3>Scenario</h3>
+          <p id="scenario-text" style="font-size:1.08rem;"></p>
+        </div>
+
+        <div class="interactive-tool">
+          <h3>What Do You Do?</h3>
+          <div id="options-container"></div>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric"><span>Scenarios Completed</span><strong><span id="scenario-count">0</span>/5</strong></div>
+          <div class="metric"><span>Correct Decisions</span><strong><span id="safety-score">0</span>/<span id="safety-total">0</span></strong></div>
+        </div>
+
+        <div id="scenario-feedback" class="feedback"></div>
+        <button class="button ghost" type="button" id="resetSafety" style="margin-top:1rem;">Restart Safety Challenge</button>
+      </div>
+    </section>
+
+    <section style="margin-top:3rem;text-align:center;">
+      <h2>Your Lab Progress</h2>
+      <div class="progress-tracker">
+        <div class="progress-item completed" id="progress-bioink-prep"><div class="status">1</div><p>Bioink Prep</p></div>
+        <div class="progress-item" id="progress-cell-culture-exp"><div class="status">2</div><p>Cell Culture</p></div>
+        <div class="progress-item" id="progress-pipetting-practice"><div class="status">3</div><p>Pipetting</p></div>
+        <div class="progress-item" id="progress-printing-sim"><div class="status">4</div><p>Printing</p></div>
+        <div class="progress-item" id="progress-scaffold-assembly"><div class="status">5</div><p>Scaffold</p></div>
+        <div class="progress-item" id="progress-safety-scenario"><div class="status">6</div><p>Safety</p></div>
+      </div>
+      <p>Complete all six modules to finish the virtual 4D bioprinting lab pathway.</p>
+    </section>
+  </main>
+
+  <button class="to-top" id="toTop" type="button" aria-label="Back to top">↑</button>
+
+  <script>
+    const $ = (selector, scope = document) => scope.querySelector(selector);
+    const $$ = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
+
+    const materialInfo = {
+      alginate: {
+        label: "Alginate",
+        color: "rgba(150, 200, 100, 0.62)",
+        note: "Good shape retention and ionic crosslinking; needs added adhesion cues for strong cell attachment."
+      },
+      collagen: {
+        label: "Collagen",
+        color: "rgba(214, 116, 162, 0.62)",
+        note: "Excellent cell-recognition matrix, but mechanically weak unless reinforced or crosslinked."
+      },
+      pegda: {
+        label: "PEGDA",
+        color: "rgba(100, 180, 230, 0.62)",
+        note: "Highly tunable synthetic network; often requires bioactive peptides for cell interaction."
+      },
+      ha: {
+        label: "Hyaluronic acid",
+        color: "rgba(215, 205, 92, 0.62)",
+        note: "Cartilage-relevant matrix component that supports hydration and chondrogenic microenvironments."
+      }
+    };
+
+    let bioinkState = {
+      material: null,
+      cellDensity: 20,
+      growthFactors: new Set(),
+      mixed: false,
+      incubated: false,
+      tested: false
+    };
+
+    let cultureState = {
+      day: 1,
+      health: 100,
+      density: 1,
+      fedToday: false,
+      passagedToday: false,
+      log: ["Day 1: Culture started. Cells are attached and evenly distributed."]
+    };
+
+    let pipettingState = { attempts: 0, bestScore: 0, scores: [] };
+    let printingTimer = null;
+    let scaffoldLayers = [];
+
+    const layerLibrary = {
+      pcl: { name: "PCL base", role: "Mechanical support for the bone-facing region", color: "#8ea7b8" },
+      alginate: { name: "Alginate + BMP-2", role: "Osteogenic cue for subchondral bone repair", color: "#a8d66d" },
+      interface: { name: "Gradient interface", role: "Smooth transition in stiffness and porosity", color: "#8fd3c7" },
+      collagen: { name: "Collagen + TGF-beta", role: "Chondrogenic matrix signal", color: "#d877a2" },
+      ha: { name: "Hyaluronic acid", role: "Hydrated cartilage support", color: "#d8cf68" },
+      vascular: { name: "Vascular channels", role: "Pathways for nutrient transport and vessel ingrowth", color: "#d96b6b" }
+    };
+
+    const scenarios = [
+      {
+        scenario: "Your glove tears while you are handling a dish of mammalian cells. What is the safest immediate action?",
+        options: [
+          { text: "Ignore it until the task is finished.", correct: false, feedback: "Incorrect. Torn gloves expose skin and can contaminate the culture." },
+          { text: "Stop work, remove the glove safely, wash hands if needed, and put on a new glove.", correct: true, feedback: "Correct. Replace damaged PPE immediately before continuing." },
+          { text: "Spray the glove with ethanol and keep working.", correct: false, feedback: "Incorrect. Disinfection does not repair a barrier failure." }
+        ]
+      },
+      {
+        scenario: "You notice a liquid media spill on the lab floor near the incubator.",
+        options: [
+          { text: "Clean with suitable disinfectant and dispose of materials as biohazard waste.", correct: true, feedback: "Correct. Treat biological spills as contamination risks." },
+          { text: "Use dry paper towels and throw them in regular trash.", correct: false, feedback: "Incorrect. Biological waste should not go into regular trash." },
+          { text: "Leave a note and continue your experiment.", correct: false, feedback: "Incorrect. Spills should be contained promptly." }
+        ]
+      },
+      {
+        scenario: "A culture flask shows cloudy media and visible fungal growth.",
+        options: [
+          { text: "Open it under the microscope to identify the contaminant.", correct: false, feedback: "Incorrect. Opening contaminated cultures can spread spores." },
+          { text: "Seal it, label it, and move it to biohazard disposal according to protocol.", correct: true, feedback: "Correct. Contain the flask and dispose of it safely." },
+          { text: "Add antibiotic and use it if the cells recover.", correct: false, feedback: "Incorrect. A contaminated culture should not be rescued for experimental use." }
+        ]
+      },
+      {
+        scenario: "You finish working in the biosafety cabinet after preparing cell-laden bioink.",
+        options: [
+          { text: "Remove materials, disinfect surfaces, and allow the cabinet to run as required.", correct: true, feedback: "Correct. End-of-work decontamination protects the next user." },
+          { text: "Close the sash and leave cleanup for the next user.", correct: false, feedback: "Incorrect. Each user is responsible for decontamination." },
+          { text: "Only clean the area if there was a visible spill.", correct: false, feedback: "Incorrect. Invisible contamination is still possible." }
+        ]
+      },
+      {
+        scenario: "You are about to print with a photo-crosslinkable bioink.",
+        options: [
+          { text: "Check light exposure settings and use eye/skin protection appropriate for the system.", correct: true, feedback: "Correct. Photoinitiators and curing lights require controlled exposure." },
+          { text: "Increase light intensity as high as possible to cure faster.", correct: false, feedback: "Incorrect. Excess light can damage cells and create unsafe exposure." },
+          { text: "Skip shielding because the exposure is brief.", correct: false, feedback: "Incorrect. Short exposure can still be hazardous." }
+        ]
+      }
+    ];
+
+    let currentScenarioIndex = 0;
+    let safetyCorrect = 0;
+
+    function showFeedback(element, message, type = "info") {
+      element.className = `feedback show ${type === "info" ? "" : type}`;
+      element.innerHTML = message;
+    }
+
+    function setModule(moduleId) {
+      $$(".lab-button").forEach((button) => {
+        const active = button.dataset.module === moduleId;
+        button.classList.toggle("active", active);
+      });
+
+      $$(".lab-module").forEach((module) => {
+        module.classList.toggle("active", module.id === moduleId);
+      });
+
+      const progressItem = $(`#progress-${moduleId}`);
+      if (progressItem) progressItem.classList.add("completed");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateBioinkStatus() {
+      $("#cell-density-value").textContent = bioinkState.cellDensity;
+      const feedback = $("#bioink-feedback");
+
+      if (!bioinkState.material) {
+        showFeedback(feedback, "Select a material to begin your formulation.");
+        return;
+      }
+
+      const material = materialInfo[bioinkState.material];
+      const factors = Array.from(bioinkState.growthFactors);
+      const factorText = factors.length ? factors.join(", ").toUpperCase() : "no growth factors yet";
+      const risk = bioinkState.cellDensity > 70 ? " High density increases nutrient demand and extrusion stress." : "";
+      const stateText = [
+        bioinkState.mixed ? "mixed" : "not mixed",
+        bioinkState.incubated ? "incubated" : "not incubated",
+        bioinkState.tested ? "tested" : "not tested"
+      ].join(", ");
+
+      showFeedback(
+        feedback,
+        `<strong>Current formulation:</strong> ${material.label}, ${bioinkState.cellDensity} million cells/mL, ${factorText}.<br>
+         <strong>Material note:</strong> ${material.note}<br>
+         <strong>Status:</strong> ${stateText}.${risk}`
+      );
+    }
+
+    function selectBioinkMaterial(material) {
+      bioinkState.material = material;
+      bioinkState.mixed = false;
+      bioinkState.incubated = false;
+      bioinkState.tested = false;
+
+      $$(".material-vial").forEach((vial) => {
+        vial.classList.toggle("selected", vial.dataset.material === material);
+      });
+
+      $("#liquid-fill").style.height = "18%";
+      $("#liquid-fill").style.background = materialInfo[material].color;
+      $("#incubator-status").classList.remove("active");
+      clearPetriDish($("#test-dish"));
+      updateBioinkStatus();
+    }
+
+    function mixBioink() {
+      if (!bioinkState.material) {
+        showFeedback($("#bioink-feedback"), "Choose a material before mixing.", "warning");
+        return;
+      }
+
+      bioinkState.mixed = true;
+      const fill = Math.min(86, 26 + bioinkState.cellDensity * 0.55 + bioinkState.growthFactors.size * 6);
+      $("#liquid-fill").style.height = `${fill}%`;
+
+      showFeedback(
+        $("#bioink-feedback"),
+        "<strong>Mixing complete.</strong> The hydrogel, cells, and selected factors are distributed. Gentle mixing is important because high shear can damage cells.",
+        "success"
+      );
+    }
+
+    function incubateBioink() {
+      if (!bioinkState.mixed) {
+        showFeedback($("#bioink-feedback"), "Mix the formulation before incubation.", "warning");
+        return;
+      }
+
+      bioinkState.incubated = true;
+      $("#incubator-status").classList.add("active");
+
+      showFeedback(
+        $("#bioink-feedback"),
+        "<strong>Incubation complete.</strong> This represents gel activation, temperature equilibration, or pre-crosslinking before printability testing.",
+        "success"
+      );
+    }
+
+    function testBioink() {
+      if (!bioinkState.incubated) {
+        showFeedback($("#bioink-feedback"), "Incubate before testing the bioink.", "warning");
+        return;
+      }
+
+      bioinkState.tested = true;
+      const dish = $("#test-dish");
+      clearPetriDish(dish);
+      addCellDots(dish, Math.max(6, Math.round(bioinkState.cellDensity / 5)));
+
+      const score = scoreBioink();
+      const type = score >= 80 ? "success" : score >= 55 ? "warning" : "error";
+      showFeedback($("#bioink-feedback"), `<strong>Bioink test score: ${score}/100.</strong> ${bioinkInterpretation(score)}`, type);
+    }
+
+    function scoreBioink() {
+      if (!bioinkState.material) return 0;
+      let score = 50;
+
+      if (bioinkState.cellDensity >= 15 && bioinkState.cellDensity <= 55) score += 18;
+      if (bioinkState.cellDensity > 75) score -= 15;
+      if (bioinkState.material === "collagen" || bioinkState.material === "ha") score += 10;
+      if (bioinkState.material === "alginate" && bioinkState.growthFactors.size > 0) score += 8;
+      if (bioinkState.growthFactors.has("tgf")) score += 8;
+      if (bioinkState.growthFactors.size > 2) score -= 5;
+      if (bioinkState.mixed) score += 6;
+      if (bioinkState.incubated) score += 8;
+
+      return Math.max(0, Math.min(100, Math.round(score)));
+    }
+
+    function bioinkInterpretation(score) {
+      if (score >= 80) return "Excellent balance of cell loading, material behavior, and bioactive signaling.";
+      if (score >= 55) return "Usable formulation, but refine density or growth factor selection for a clearer tissue target.";
+      return "Weak formulation. Revisit material choice, cell density, and activation sequence.";
+    }
+
+    function resetBioink() {
+      bioinkState = {
+        material: null,
+        cellDensity: 20,
+        growthFactors: new Set(),
+        mixed: false,
+        incubated: false,
+        tested: false
+      };
+
+      $("#cell-density").value = 20;
+      $$("input[type='checkbox']", $("#bioink-prep")).forEach((input) => input.checked = false);
+      $$(".material-vial").forEach((vial) => vial.classList.remove("selected"));
+      $("#liquid-fill").style.height = "0";
+      $("#incubator-status").classList.remove("active");
+      clearPetriDish($("#test-dish"));
+      updateBioinkStatus();
+    }
+
+    function addCellDots(container, count) {
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElement("span");
+        dot.className = "cell-dot";
+        dot.style.left = `${12 + Math.random() * 76}px`;
+        dot.style.top = `${12 + Math.random() * 54}px`;
+        const size = 3 + Math.random() * 3;
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        container.appendChild(dot);
+      }
+    }
+
+    function clearPetriDish(container) {
+      $$(".cell-dot", container).forEach((dot) => dot.remove());
+    }
+
+    function updateCultureDisplay() {
+      $("#culture-day").textContent = cultureState.day;
+      $("#culture-health").textContent = Math.max(0, Math.round(cultureState.health));
+      $("#culture-density").textContent = cultureState.density.toFixed(1);
+
+      const dotCount = Math.min(22, Math.max(3, Math.round(cultureState.density * 5)));
+
+      $$(".culture-dish").forEach((dish) => {
+        clearPetriDish(dish);
+        addCellDots(dish, dotCount);
+      });
+
+      $("#culture-log").innerHTML = cultureState.log.map((entry) => `<p style="margin:0.35rem 0;">${entry}</p>`).join("");
+    }
+
+    function cultureAction(action) {
+      let message = "";
+
+      if (action === "feed") {
+        if (cultureState.fedToday) {
+          cultureState.health -= 4;
+          message = "You already fed today. Extra handling adds contamination risk and stress.";
+        } else {
+          cultureState.health += 10;
+          cultureState.density *= 1.2;
+          cultureState.fedToday = true;
+          message = "Fresh media added. Waste products are diluted and nutrients are restored.";
+        }
+      }
+
+      if (action === "rest") {
+        cultureState.health -= cultureState.density > 6 ? 10 : 3;
+        cultureState.density *= 1.12;
+        message = cultureState.density > 6
+          ? "The culture is getting crowded. Resting without passaging can stress cells."
+          : "Cells were left undisturbed and continued slow growth.";
+      }
+
+      if (action === "passage") {
+        if (cultureState.density < 2.2) {
+          cultureState.health -= 8;
+          message = "Passaging too early wastes cells and slows expansion.";
+        } else {
+          cultureState.health -= 5;
+          cultureState.density *= 0.45;
+          cultureState.passagedToday = true;
+          message = "Culture passaged. Density dropped, giving cells space to expand again.";
+        }
+      }
+
+      if (action === "observe") {
+        message = cultureObservation();
+      }
+
+      if (cultureState.density > 7.5) {
+        cultureState.health -= 14;
+        message += " Overcrowding detected; passage soon.";
+      }
+
+      cultureState.health = Math.max(0, Math.min(100, cultureState.health));
+      cultureState.log.push(`Day ${cultureState.day}: ${message}`);
+      showFeedback($("#culture-feedback"), message, cultureState.health > 70 ? "success" : cultureState.health > 40 ? "warning" : "error");
+      updateCultureDisplay();
+    }
+
+    function cultureObservation() {
+      if (cultureState.health > 82) return "Cells look healthy: attached, spread, and evenly distributed.";
+      if (cultureState.health > 50) return "Cells are alive but stressed. Check density, media color, and handling frequency.";
+      return "Cells look unhealthy. Consider contamination, nutrient depletion, or excessive passaging stress.";
+    }
+
+    function nextCultureDay() {
+      if (cultureState.day >= 7) {
+        const message = cultureState.health >= 75
+          ? `Seven-day culture complete with ${Math.round(cultureState.health)}% health. This culture is suitable for bioink preparation.`
+          : `Seven-day culture complete with ${Math.round(cultureState.health)}% health. Improve feeding and passaging decisions before printing.`;
+
+        showFeedback($("#culture-feedback"), message, cultureState.health >= 75 ? "success" : "warning");
+        $("#progress-cell-culture-exp").classList.add("completed");
+        return;
+      }
+
+      cultureState.day++;
+      cultureState.fedToday = false;
+      cultureState.passagedToday = false;
+      cultureState.health -= cultureState.density > 6 ? 8 : 2;
+      cultureState.density *= 1.18;
+      cultureState.health = Math.max(0, Math.min(100, cultureState.health));
+      cultureState.log.push(`Day ${cultureState.day}: New day started. Density is ${cultureState.density.toFixed(1)}M.`);
+
+      showFeedback($("#culture-feedback"), `Day ${cultureState.day} begins. Observe before deciding what to do.`);
+      updateCultureDisplay();
+    }
+
+    function resetCulture() {
+      cultureState = {
+        day: 1,
+        health: 100,
+        density: 1,
+        fedToday: false,
+        passagedToday: false,
+        log: ["Day 1: Culture started. Cells are attached and evenly distributed."]
+      };
+
+      $("#culture-feedback").className = "feedback";
+      $("#culture-feedback").innerHTML = "";
+      updateCultureDisplay();
+    }
+
+    function observeCulture() {
+      clearPetriDish($("#microscope-view"));
+      addCellDots($("#microscope-view"), Math.min(30, Math.max(4, Math.round(cultureState.density * 6))));
+      showFeedback($("#culture-feedback"), cultureObservation(), cultureState.health > 70 ? "success" : "warning");
+    }
+
+    function updatePipetteVolume() {
+      $("#pipette-vol-display").textContent = `${$("#pipette-volume").value} microliters`;
+    }
+
+    function executePipette() {
+      const target = 100;
+      const actual = Number($("#pipette-volume").value);
+      const error = Math.abs(actual - target);
+      const accuracy = Math.max(0, 100 - error * 2);
+
+      pipettingState.attempts++;
+      pipettingState.scores.push(accuracy);
+      pipettingState.bestScore = Math.max(pipettingState.bestScore, accuracy);
+
+      $("#pipette-attempts").textContent = pipettingState.attempts;
+      $("#pipette-best-score").textContent = `${pipettingState.bestScore.toFixed(1)}%`;
+      $("#target-well-fill").style.height = `${Math.min(100, actual)}%`;
+      $("#pipette-plunger").style.top = "28px";
+
+      setTimeout(() => {
+        $("#pipette-plunger").style.top = "14px";
+      }, 300);
+
+      const type = accuracy >= 95 ? "success" : accuracy >= 80 ? "warning" : "error";
+
+      showFeedback(
+        $("#pipette-result"),
+        `<strong>Target:</strong> 100 microliters<br>
+         <strong>Your setting:</strong> ${actual} microliters<br>
+         <strong>Accuracy:</strong> ${accuracy.toFixed(1)}%. ${pipetteAdvice(accuracy)}`,
+        type
+      );
+
+      if (accuracy >= 95) $("#progress-pipetting-practice").classList.add("completed");
+    }
+
+    function pipetteAdvice(accuracy) {
+      if (accuracy >= 95) return "Excellent precision. This is acceptable for sensitive reagent setup.";
+      if (accuracy >= 80) return "Close, but refine the volume setting to reduce experimental variation.";
+      return "Too far from target. Recheck units and pipette setting before transferring.";
+    }
+
+    function resetPipette() {
+      pipettingState = { attempts: 0, bestScore: 0, scores: [] };
+      $("#pipette-volume").value = 100;
+      updatePipetteVolume();
+      $("#pipette-attempts").textContent = "0";
+      $("#pipette-best-score").textContent = "0%";
+      $("#target-well-fill").style.height = "0";
+      $("#pipette-result").className = "feedback";
+      $("#pipette-result").innerHTML = "";
+    }
+
+    function updatePrintControlLabels() {
+      $("#temp-val").textContent = $("#print-temp").value;
+      $("#speed-val").textContent = $("#print-speed").value;
+      $("#pressure-val").textContent = $("#print-pressure").value;
+      $("#layer-val").textContent = Number($("#layer-height").value).toFixed(2);
+    }
+
+    function startPrint() {
+      if (printingTimer) clearInterval(printingTimer);
+
+      const temp = Number($("#print-temp").value);
+      const speed = Number($("#print-speed").value);
+      const pressure = Number($("#print-pressure").value);
+      const layer = Number($("#layer-height").value);
+
+      let viability = 92;
+      let accuracy = 92;
+      let quality = 88;
+
+      if (temp < 20) quality -= 8;
+      if (temp > 30) viability -= (temp - 30) * 6;
+      if (speed < 8) quality -= 4;
+      if (speed > 25) accuracy -= (speed - 25) * 1.8;
+      if (pressure < 38) accuracy -= 12;
+      if (pressure > 75) viability -= (pressure - 75) * 0.8;
+      if (layer <= 0.1) accuracy += 5;
+      if (layer >= 0.25) accuracy -= 12;
+
+      viability = clamp(Math.round(viability), 20, 100);
+      accuracy = clamp(Math.round(accuracy), 20, 100);
+      quality = clamp(Math.round((viability + accuracy + quality) / 3), 20, 100);
+      const score = Math.round((viability + accuracy + quality) / 3);
+
+      $("#printed-scaffold").innerHTML = "";
+      $("#print-progress").textContent = "0";
+      $("#print-feedback").className = "feedback";
+      $("#print-feedback").innerHTML = "";
+
+      let progress = 0;
+
+      printingTimer = setInterval(() => {
+        progress += 10;
+        $("#print-progress").textContent = Math.min(100, progress);
+        $("#printer-head").style.left = `${35 + (progress % 30)}%`;
+
+        if (progress % 20 === 0) addPrintedLayer(quality);
+
+        if (progress >= 100) {
+          clearInterval(printingTimer);
+          printingTimer = null;
+          finishPrint(viability, accuracy, quality, score);
+        }
+      }, 180);
+    }
+
+    function addPrintedLayer(quality) {
+      const layer = document.createElement("div");
+      layer.className = "scaffold-layer";
+      layer.style.height = "18px";
+      layer.style.background = quality >= 75
+        ? "linear-gradient(135deg, rgba(100, 178, 205, 0.76), rgba(80, 150, 180, 0.76))"
+        : "linear-gradient(135deg, rgba(230, 160, 105, 0.72), rgba(190, 110, 85, 0.72))";
+      $("#printed-scaffold").appendChild(layer);
+    }
+
+    function finishPrint(viability, accuracy, quality, score) {
+      $("#metric-viability").textContent = `${viability}%`;
+      $("#metric-accuracy").textContent = `${accuracy}%`;
+      $("#metric-quality").textContent = `${quality}%`;
+      $("#metric-score").textContent = `${score}/100`;
+
+      const type = score >= 80 ? "success" : score >= 60 ? "warning" : "error";
+      const message = score >= 80
+        ? "Excellent print. Parameters protect cells while maintaining geometry."
+        : score >= 60
+          ? "Acceptable print. Tune speed, pressure, or layer height to improve fidelity."
+          : "Poor print. Settings are likely harming cells or producing unstable strands.";
+
+      showFeedback(
+        $("#print-feedback"),
+        `<strong>${message}</strong><br>Target: viability above 80%, accuracy near 90%, and continuous scaffold layers.`,
+        type
+      );
+
+      if (score >= 75) $("#progress-printing-sim").classList.add("completed");
+    }
+
+    function resetPrint() {
+      if (printingTimer) clearInterval(printingTimer);
+      printingTimer = null;
+
+      $("#print-temp").value = 25;
+      $("#print-speed").value = 15;
+      $("#print-pressure").value = 50;
+      $("#layer-height").value = 0.1;
+      updatePrintControlLabels();
+
+      $("#print-progress").textContent = "0";
+      $("#printed-scaffold").innerHTML = "";
+      $("#printer-head").style.left = "50%";
+
+      $("#metric-viability").textContent = "-";
+      $("#metric-accuracy").textContent = "-";
+      $("#metric-quality").textContent = "-";
+      $("#metric-score").textContent = "-/100";
+
+      $("#print-feedback").className = "feedback";
+      $("#print-feedback").innerHTML = "";
+    }
+
+    function addScaffoldLayer(type) {
+      scaffoldLayers.push(type);
+      updateScaffoldDisplay();
+    }
+
+    function updateScaffoldDisplay() {
+      const list = $("#layers-list");
+      const preview = $("#assembly-preview");
+      preview.innerHTML = "";
+
+      if (!scaffoldLayers.length) {
+        list.innerHTML = "<p>No layers added yet. Start with a bone-facing support layer.</p>";
+        return;
+      }
+
+      list.innerHTML = scaffoldLayers.map((type, index) => {
+        const layer = layerLibrary[type];
+
+        const previewLayer = document.createElement("div");
+        previewLayer.className = "scaffold-layer";
+        previewLayer.style.height = "18px";
+        previewLayer.style.background = layer.color;
+        preview.appendChild(previewLayer);
+
+        return `
+          <div class="layer-chip">
+            <span class="layer-color" style="background:${layer.color}"></span>
+            <div>
+              <strong>Layer ${index + 1}: ${layer.name}</strong><br>
+              <span>${layer.role}</span>
+            </div>
+            <button class="button ghost" type="button" data-remove-layer="${index}" style="padding:0.45rem 0.7rem;min-height:34px;">Remove</button>
+          </div>
+        `;
+      }).join("");
+
+      $$("[data-remove-layer]").forEach((button) => {
+        button.addEventListener("click", () => {
+          scaffoldLayers.splice(Number(button.dataset.removeLayer), 1);
+          updateScaffoldDisplay();
+        });
+      });
+    }
+
+    function evaluateScaffold() {
+      if (!scaffoldLayers.length) {
+        showFeedback($("#scaffold-feedback"), "Add at least one layer before evaluation.", "warning");
+        return;
+      }
+
+      let score = 0;
+
+      if (scaffoldLayers[0] === "pcl" || scaffoldLayers[0] === "alginate") score += 20;
+      if (scaffoldLayers.includes("pcl")) score += 15;
+      if (scaffoldLayers.includes("alginate")) score += 15;
+      if (scaffoldLayers.includes("interface")) score += 18;
+      if (scaffoldLayers.includes("collagen") || scaffoldLayers.includes("ha")) score += 18;
+      if (scaffoldLayers.includes("vascular")) score += 9;
+      if (scaffoldLayers.length >= 4) score += 5;
+
+      const cartilageIndex = Math.max(scaffoldLayers.lastIndexOf("collagen"), scaffoldLayers.lastIndexOf("ha"));
+      const boneIndex = Math.max(scaffoldLayers.lastIndexOf("pcl"), scaffoldLayers.lastIndexOf("alginate"));
+      if (cartilageIndex > boneIndex) score += 10;
+
+      score = clamp(score, 0, 100);
+
+      const type = score >= 80 ? "success" : score >= 60 ? "warning" : "error";
+      const advice = score >= 80
+        ? "Strong osteochondral logic: mechanical base, biological cues, and layered transition are coordinated."
+        : score >= 60
+          ? "Good start. Add a clearer interface layer or separate bone and cartilage cues more carefully."
+          : "Design is incomplete. Include bone support, cartilage support, and a transition strategy.";
+
+      showFeedback($("#scaffold-feedback"), `<strong>Design score: ${score}/100.</strong> ${advice}`, type);
+
+      if (score >= 80) $("#progress-scaffold-assembly").classList.add("completed");
+    }
+
+    function resetScaffold() {
+      scaffoldLayers = [];
+      updateScaffoldDisplay();
+      $("#scaffold-feedback").className = "feedback";
+      $("#scaffold-feedback").innerHTML = "";
+    }
+
+    function loadSafetyScenario() {
+      if (currentScenarioIndex >= scenarios.length) {
+        showSafetyResults();
+        return;
+      }
+
+      const scenario = scenarios[currentScenarioIndex];
+      $("#scenario-text").textContent = scenario.scenario;
+      $("#scenario-count").textContent = currentScenarioIndex;
+      $("#options-container").innerHTML = "";
+
+      scenario.options.forEach((option) => {
+        const button = document.createElement("button");
+        button.className = "button secondary";
+        button.type = "button";
+        button.style.width = "100%";
+        button.style.margin = "0.4rem 0";
+        button.style.justifyContent = "flex-start";
+        button.textContent = option.text;
+        button.addEventListener("click", () => answerSafetyQuestion(option));
+        $("#options-container").appendChild(button);
+      });
+
+      $("#scenario-feedback").className = "feedback";
+      $("#scenario-feedback").innerHTML = "";
+    }
+
+    function answerSafetyQuestion(option) {
+      if (option.correct) safetyCorrect++;
+
+      $("#safety-score").textContent = safetyCorrect;
+      $("#safety-total").textContent = currentScenarioIndex + 1;
+
+      showFeedback($("#scenario-feedback"), option.feedback, option.correct ? "success" : "error");
+
+      $$("#options-container button").forEach((button) => {
+        button.disabled = true;
+      });
+
+      setTimeout(() => {
+        currentScenarioIndex++;
+        loadSafetyScenario();
+      }, 1600);
+    }
+
+    function showSafetyResults() {
+      const percentage = Math.round((safetyCorrect / scenarios.length) * 100);
+
+      $("#scenario-count").textContent = scenarios.length;
+      $("#scenario-text").textContent = "Safety challenge complete.";
+
+      $("#options-container").innerHTML = `
+        <div class="info-card" style="text-align:center;">
+          <h3>Your Safety Score: ${safetyCorrect}/${scenarios.length}</h3>
+          <p style="font-size:1.35rem;font-weight:700;color:var(--teal);">${percentage}%</p>
+          <p>
+            ${
+              percentage >= 80
+                ? "Excellent safety judgement. You are ready for supervised lab work."
+                : percentage >= 60
+                  ? "Good foundation. Review contamination and PPE decisions."
+                  : "Review safety protocols carefully before entering a wet lab."
+            }
+          </p>
+        </div>
+      `;
+
+      $("#scenario-feedback").className = "feedback";
+      $("#scenario-feedback").innerHTML = "";
+
+      if (percentage >= 80) $("#progress-safety-scenario").classList.add("completed");
+    }
+
+    function resetSafety() {
+      currentScenarioIndex = 0;
+      safetyCorrect = 0;
+      $("#safety-score").textContent = "0";
+      $("#safety-total").textContent = "0";
+      loadSafetyScenario();
+    }
+
+    function clamp(value, min, max) {
+      return Math.max(min, Math.min(max, value));
+    }
+
+    function updateProgress() {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      $("#progressBar").style.width = `${scrollPercent}%`;
+      $("#toTop").classList.toggle("show", scrollTop > 300);
+    }
+
+    $$(".lab-button").forEach((button) => {
+      button.addEventListener("click", () => setModule(button.dataset.module));
+    });
+
+    $$(".material-vial").forEach((button) => {
+      button.addEventListener("click", () => selectBioinkMaterial(button.dataset.material));
+    });
+
+    $("#cell-density").addEventListener("input", (event) => {
+      bioinkState.cellDensity = Number(event.target.value);
+      updateBioinkStatus();
+    });
+
+    $$("input[type='checkbox']", $("#bioink-prep")).forEach((checkbox) => {
+      checkbox.addEventListener("change", () => {
+        if (checkbox.checked) bioinkState.growthFactors.add(checkbox.value);
+        else bioinkState.growthFactors.delete(checkbox.value);
+        updateBioinkStatus();
+      });
+    });
+
+    $("#mixBioink").addEventListener("click", mixBioink);
+    $("#incubateBioink").addEventListener("click", incubateBioink);
+    $("#testBioink").addEventListener("click", testBioink);
+    $("#resetBioink").addEventListener("click", resetBioink);
+
+    $$(".culture-action").forEach((button) => {
+      button.addEventListener("click", () => cultureAction(button.dataset.action));
+    });
+
+    $("#nextCultureDay").addEventListener("click", nextCultureDay);
+    $("#observeCulture").addEventListener("click", observeCulture);
+    $("#resetCulture").addEventListener("click", resetCulture);
+
+    $("#pipette-volume").addEventListener("input", updatePipetteVolume);
+    $("#executePipette").addEventListener("click", executePipette);
+    $("#resetPipette").addEventListener("click", resetPipette);
+
+    ["print-temp", "print-speed", "print-pressure", "layer-height"].forEach((id) => {
+      $(`#${id}`).addEventListener("input", updatePrintControlLabels);
+    });
+
+    $("#startPrint").addEventListener("click", startPrint);
+    $("#resetPrint").addEventListener("click", resetPrint);
+
+    $$(".layer-button").forEach((button) => {
+      button.addEventListener("click", () => addScaffoldLayer(button.dataset.layer));
+    });
+
+    $("#evaluateScaffold").addEventListener("click", evaluateScaffold);
+    $("#resetScaffold").addEventListener("click", resetScaffold);
+
+    $("#resetSafety").addEventListener("click", resetSafety);
+    $("#toTop").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+    window.addEventListener("scroll", updateProgress);
+    window.addEventListener("load", updateProgress);
+
+    updateBioinkStatus();
+    updateCultureDisplay();
+    updatePipetteVolume();
+    updatePrintControlLabels();
+    updateScaffoldDisplay();
+    loadSafetyScenario();
+  </script>
+</body>
+</html>

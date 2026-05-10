@@ -1,0 +1,1769 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4D Bioprinted Biofunctional Scaffolds for Tissue Regeneration</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap');
+
+    :root {
+      --bg: #f4fbfc;
+      --bg-soft: #ecf8fb;
+      --surface: rgba(255, 255, 255, 0.9);
+      --surface-strong: #ffffff;
+      --primary: #0f5ea8;
+      --primary-deep: #083f73;
+      --teal: #16a4a4;
+      --teal-soft: #dff8f6;
+      --ink: #163047;
+      --muted: #5d7588;
+      --line: rgba(15, 94, 168, 0.12);
+      --shadow: 0 18px 45px rgba(12, 68, 118, 0.12);
+      --radius: 20px;
+      --radius-sm: 14px;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Roboto", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(22, 164, 164, 0.12), transparent 26%),
+        radial-gradient(circle at top right, rgba(15, 94, 168, 0.1), transparent 28%),
+        linear-gradient(180deg, #f8feff 0%, var(--bg) 38%, #eff9fb 100%);
+      line-height: 1.7;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    code,
+    pre {
+      font-family: Consolas, "Courier New", monospace;
+    }
+
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--teal), var(--primary));
+      z-index: 1200;
+      box-shadow: 0 0 18px rgba(22, 164, 164, 0.5);
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1100;
+      backdrop-filter: blur(16px);
+      background: rgba(244, 251, 252, 0.82);
+      border-bottom: 1px solid rgba(15, 94, 168, 0.08);
+    }
+
+    .header-inner,
+    .hero,
+    .section-inner,
+    .footer-inner {
+      width: min(calc(100% - 2rem), var(--max));
+      margin: 0 auto;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.9rem 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--primary), var(--teal));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font: 700 1rem "Poppins", sans-serif;
+      box-shadow: 0 10px 30px rgba(15, 94, 168, 0.25);
+      flex: 0 0 auto;
+    }
+
+    .brand-copy {
+      min-width: 0;
+    }
+
+    .brand-copy p,
+    .brand-copy span {
+      margin: 0;
+    }
+
+    .brand-copy p {
+      font-family: "Poppins", sans-serif;
+      font-weight: 700;
+      font-size: 0.98rem;
+      line-height: 1.25;
+    }
+
+    .brand-copy span {
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: block;
+      margin-top: 0.15rem;
+    }
+
+    .nav {
+      display: flex;
+      gap: 0.55rem;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav a {
+      padding: 0.6rem 0.85rem;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      transition: 0.25s ease;
+    }
+
+    .nav a:hover,
+    .nav a.active {
+      color: var(--primary);
+      background: rgba(15, 94, 168, 0.08);
+    }
+
+    .hero-wrap {
+      padding: 3rem 0 1rem;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2rem;
+      align-items: stretch;
+    }
+
+    .hero-card,
+    .panel,
+    .media-card,
+    .code-card,
+    .timeline-card,
+    .stats-card,
+    .feature-card,
+    .gallery-card,
+    .simulation-card,
+    .footer-card {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card {
+      padding: 2.2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(120deg, rgba(15, 94, 168, 0.06), transparent 45%),
+        linear-gradient(180deg, transparent 40%, rgba(22, 164, 164, 0.05));
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(22, 164, 164, 0.12);
+      color: var(--primary-deep);
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0;
+      margin-bottom: 1rem;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family: "Poppins", sans-serif;
+      line-height: 1.2;
+      margin: 0 0 0.8rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 3.65rem);
+    }
+
+    h2 {
+      font-size: clamp(1.65rem, 2.4vw, 2.35rem);
+    }
+
+    h3 {
+      font-size: 1.18rem;
+    }
+
+    .hero-card p {
+      color: var(--muted);
+      font-size: 1.02rem;
+      margin: 0 0 1rem;
+      max-width: 64ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      margin-top: 1.45rem;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.88rem 1.15rem;
+      border-radius: 999px;
+      font-family: "Poppins", sans-serif;
+      font-weight: 600;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .button.primary {
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--teal));
+      box-shadow: 0 14px 28px rgba(15, 94, 168, 0.22);
+    }
+
+    .button.secondary {
+      color: var(--primary);
+      background: rgba(15, 94, 168, 0.08);
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .hero-side {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .stats-card {
+      padding: 1.4rem;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    .stat {
+      background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(225, 247, 249, 0.8));
+      border: 1px solid rgba(15, 94, 168, 0.08);
+      border-radius: 18px;
+      padding: 1rem;
+      min-height: 110px;
+    }
+
+    .stat strong {
+      display: block;
+      font: 700 1.5rem "Poppins", sans-serif;
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .diagram-card {
+      padding: 1.15rem;
+      background: linear-gradient(180deg, rgba(232, 250, 250, 0.85), rgba(255,255,255,0.96));
+      border-radius: var(--radius);
+      border: 1px solid rgba(15, 94, 168, 0.08);
+      box-shadow: var(--shadow);
+    }
+
+    .diagram-card figure,
+    .figure-card figure,
+    .gallery-card figure,
+    .simulation-card figure {
+      margin: 0;
+    }
+
+    .diagram-card figcaption,
+    .figure-card figcaption,
+    .gallery-card figcaption,
+    .simulation-card figcaption,
+    .video-caption {
+      margin-top: 0.75rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    section {
+      padding: 1.35rem 0 0.5rem;
+      scroll-margin-top: 92px;
+    }
+
+    .section-inner {
+      display: grid;
+      gap: 1.3rem;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: end;
+      flex-wrap: wrap;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      max-width: 78ch;
+      margin: 0;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.45rem 0.8rem;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      color: var(--primary-deep);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .grid-2,
+    .grid-3,
+    .grid-4 {
+      display: grid;
+      gap: 1.2rem;
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .grid-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .panel,
+    .feature-card,
+    .timeline-card,
+    .figure-card,
+    .media-card,
+    .gallery-card,
+    .simulation-card,
+    .code-card,
+    .footer-card {
+      padding: 1.35rem;
+    }
+
+    .panel p,
+    .feature-card p,
+    .timeline-card p,
+    .figure-card p,
+    .media-card p,
+    .gallery-card p,
+    .simulation-card p,
+    .code-card p,
+    .footer-card p,
+    li {
+      color: var(--muted);
+    }
+
+    ul {
+      margin: 0.7rem 0 0;
+      padding-left: 1.2rem;
+    }
+
+    .feature-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      height: 100%;
+    }
+
+    .feature-card:hover,
+    .panel:hover,
+    .media-card:hover,
+    .gallery-card:hover,
+    .simulation-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 42px rgba(12, 68, 118, 0.15);
+    }
+
+    .panel strong.inline {
+      color: var(--primary);
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 1.2rem;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .timeline-card {
+      position: relative;
+      padding-left: 1.35rem;
+      border-left: 4px solid rgba(22, 164, 164, 0.25);
+    }
+
+    .timeline-card::before {
+      content: "";
+      position: absolute;
+      left: -10px;
+      top: 1.1rem;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal), var(--primary));
+      box-shadow: 0 0 0 4px rgba(22, 164, 164, 0.14);
+    }
+
+    .figure-frame,
+    .gallery-frame {
+      overflow: hidden;
+      border-radius: 16px;
+      border: 1px solid rgba(15, 94, 168, 0.08);
+      background: #f7fcfe;
+      min-height: 220px;
+    }
+
+    .comparison {
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .comparison-row {
+      display: grid;
+      grid-template-columns: 155px 1fr 1fr;
+      gap: 0.7rem;
+      align-items: stretch;
+    }
+
+    .comparison-row > div {
+      padding: 0.95rem;
+      border-radius: 16px;
+      border: 1px solid rgba(15, 94, 168, 0.08);
+      background: rgba(255, 255, 255, 0.88);
+    }
+
+    .comparison-row .label {
+      background: linear-gradient(135deg, rgba(15, 94, 168, 0.11), rgba(22, 164, 164, 0.12));
+      font-family: "Poppins", sans-serif;
+      font-weight: 600;
+      color: var(--primary-deep);
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 1rem;
+    }
+
+    .tag {
+      padding: 0.5rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(15, 94, 168, 0.08);
+      color: var(--primary);
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .video-grid,
+    .gallery-grid {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .video-shell {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      border-radius: 16px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #dff8f6, #ebf5fd);
+      border: 1px solid rgba(15, 94, 168, 0.08);
+    }
+
+    .video-shell iframe,
+    .video-shell video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    pre {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      padding: 1rem;
+      border-radius: 16px;
+      background: #0f2233;
+      color: #daf8ff;
+      font-size: 0.9rem;
+      overflow-x: auto;
+    }
+
+    .code-card h3 {
+      margin-bottom: 0.7rem;
+    }
+
+    .note {
+      padding: 0.95rem 1rem;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(22, 164, 164, 0.1), rgba(15, 94, 168, 0.08));
+      border: 1px solid rgba(15, 94, 168, 0.08);
+      color: var(--muted);
+    }
+
+    .footer-wrap {
+      padding: 2rem 0 3rem;
+    }
+
+    .footer-card {
+      display: grid;
+      gap: 1rem;
+      background: linear-gradient(135deg, rgba(7, 59, 100, 0.95), rgba(12, 108, 121, 0.94));
+      color: rgba(255,255,255,0.92);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .footer-card p,
+    .footer-card li {
+      color: rgba(255,255,255,0.82);
+    }
+
+    .footer-columns {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 1.2rem;
+    }
+
+    .to-top {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      width: 48px;
+      height: 48px;
+      border: 0;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--teal));
+      color: white;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 0 14px 28px rgba(15, 94, 168, 0.25);
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.25s ease;
+      z-index: 1000;
+    }
+
+    .to-top.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1080px) {
+      .hero,
+      .split,
+      .footer-columns {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 820px) {
+      .header-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav {
+        justify-content: flex-start;
+      }
+
+      .grid-2,
+      .grid-3,
+      .video-grid,
+      .gallery-grid,
+      .grid-4 {
+        grid-template-columns: 1fr;
+      }
+
+      .comparison-row {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card,
+      .panel,
+      .feature-card,
+      .media-card,
+      .gallery-card,
+      .simulation-card,
+      .footer-card {
+        padding: 1.1rem;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .hero-wrap {
+        padding-top: 1.7rem;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .brand-badge {
+        width: 42px;
+        height: 42px;
+        border-radius: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-badge">4D</div>
+        <div class="brand-copy">
+          <p>Bioscaffoldix </p>
+          <span>A learning platform for tissue regeneration and Designing</span>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Primary">
+        <a href="#intro">Intro</a>
+        <a href="#concepts">Concepts</a>
+        <a href="#materials">Materials</a>
+        <a href="#design">Design</a>
+        <a href="#mechanism">Mechanism</a>
+        <a href="#applications">Applications</a>
+        <a href="#research">Research</a>
+        <a href="#advanced">Advanced</a>
+        <a href="#simulation">Simulation</a>
+        <a href="#virtual-lab">Virtual Lab</a>
+        <a href="#media">Media</a>
+        <a href="#future">Future</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero-wrap">
+      <section class="hero">
+        <div class="hero-card reveal">
+          <div class="eyebrow">Integrated Learning Platform</div>
+          <h1>4D Bioprinted Biofunctional Scaffolds and Implant for Tissue Regeneration</h1>
+          <p>
+            This website explains the topic from the ground up, moving from basic scaffold ideas to advanced
+            osteochondral repair strategies. The focus is on how smart, shape-changing, bioactive scaffolds can guide
+            cells, growth factors, and tissue development at the right place and the right time.
+          </p>
+          <p>
+            Think of a scaffold as a temporary living support system. In classical tissue engineering it provides
+            structure. In 4D bioprinting, it does more: it can transform, release signals, and adapt to biological
+            conditions after printing.
+            
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#intro">Start Learning</a>
+            <a class="button secondary" href="#design">Jump to Design Section</a>
+          </div>
+        </div>
+
+        <div class="hero-side reveal">
+          <div class="stats-card">
+            <h3>Why This Topic Matters</h3>
+            <div class="stats-grid">
+              <div class="stat">
+                <strong>3D to 4D</strong>
+                <span>Moves from static printed forms to dynamic, responsive biological constructs.</span>
+              </div>
+              <div class="stat">
+                <strong>Bone + Cartilage</strong>
+                <span>Osteochondral repair needs different properties in adjacent layers.</span>
+              </div>
+              <div class="stat">
+                <strong>Smart Signals</strong>
+                <span>Growth factors, stiffness, porosity, and timing all shape tissue healing.</span>
+              </div>
+              <div class="stat">
+                <strong>Clinical Goal</strong>
+                <span>Restore function while reducing inflammation, degeneration, and implant mismatch.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="diagram-card">
+            <figure>
+              <img alt="4D bioprinting laboratory setup" src="main diagram.png">
+              <figcaption>Bioprinting laboratory where tissue models are fabricated and evaluated. Source: <a href="https://commons.wikimedia.org/wiki/File:3-D_Bioprinting.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section id="intro">
+      <div class="section-inner">
+        <div class="section-heading reveal">
+          <div>
+            <div class="pill">Introduction</div>
+            <h2>Start with biomaterials, then build toward smart scaffolds</h2>
+          </div>
+          <p>Biomaterials are materials designed to safely interact with living tissues. They are the foundation of bioinks, scaffolds, implants, and drug-delivery systems used in tissue regeneration.</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="panel reveal">
+            <h3>What are biomaterials?</h3>
+            <p>
+              A biomaterial is any natural or synthetic material used to repair, replace, support, or regenerate a
+              biological structure. In tissue engineering, biomaterials are selected for biocompatibility, mechanical
+              behavior, degradation rate, surface chemistry, and their ability to guide cell attachment and tissue growth.
+            </p>
+            <p>
+              For 4D bioprinted scaffolds, the biomaterial must do more than hold shape. It may need to swell, soften,
+              stiffen, release signals, degrade, or change geometry after printing when it meets water, body temperature,
+              pH, enzymes, or mechanical loading.
+            </p>
+          </article>
+
+          <article class="panel reveal">
+            <h3>Basic idea of tissue regeneration</h3>
+            <p>
+              When tissue is injured, the body naturally starts repair. However, large defects in cartilage, bone,
+              tendon, skin, or complex interfaces often do not heal completely. Tissue engineering helps by introducing
+              a microenvironment where cells can attach, grow, differentiate, and organize into functional tissue.
+            </p>
+            <p>
+              A good regenerative scaffold acts like a temporary construction site. It gives shape, mechanical support,
+              biochemical guidance, and enough space for nutrients and waste transport. Over time, the scaffold should
+              degrade as new tissue becomes strong enough to replace it.
+            </p>
+          </article>
+        </div>
+
+        <div class="grid-4">
+          <article class="feature-card reveal">
+            <h3>Natural biomaterials</h3>
+            <p>Collagen, gelatin, alginate, chitosan, fibrin, silk fibroin, and hyaluronic acid resemble parts of the extracellular matrix and are usually cell-friendly.</p>
+          </article>
+          <article class="feature-card reveal">
+            <h3>Synthetic biomaterials</h3>
+            <p>PCL, PLA, PLGA, PEG, and polyurethane offer controlled strength, degradation, and manufacturing consistency for designed scaffold architectures.</p>
+          </article>
+          <article class="feature-card reveal">
+            <h3>Ceramic biomaterials</h3>
+            <p>Hydroxyapatite, tricalcium phosphate, and bioactive glass support mineral deposition and are especially useful for bone-facing scaffold regions.</p>
+          </article>
+          <article class="feature-card reveal">
+            <h3>Composite biomaterials</h3>
+            <p>Composites combine hydrogels, polymers, ceramics, nanoparticles, or fibers so the scaffold can balance softness, strength, bioactivity, and responsiveness.</p>
+          </article>
+        </div>
+
+        <article class="panel reveal">
+          <h3>Need for advanced scaffolds</h3>
+          <p>
+            Traditional implants are often passive. They fill a space, but they cannot actively respond to what
+            surrounding cells need during healing. Real tissues are dynamic. Their stiffness, hydration, signaling,
+            oxygen level, and cellular composition change over time.
+          </p>
+          <p>
+            That is why advanced biofunctional scaffolds are attractive. They can be engineered to present specific
+            adhesion motifs, release growth factors in stages, recruit blood vessels, reduce inflammation, and even
+            change shape or porosity in response to biological stimuli. This time-dependent behavior is central to
+            4D bioprinting.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="concepts">
+      <div class="section-inner">
+        <div class="section-heading reveal">
+          <div>
+            <div class="pill">Basic Concepts</div>
+            <h2>Scaffold fundamentals, 3D printing, and the leap to 4D</h2>
+          </div>
+          <p>This section builds the vocabulary first, then shows why static printed scaffolds are not always enough for living tissues.</p>
+        </div>
+
+        <div class="split">
+          <div class="panel reveal">
+            <h3>What is a scaffold?</h3>
+            <p>
+              A scaffold is a designed biomaterial structure that supports cell attachment, cell migration,
+              extracellular matrix deposition, and tissue maturation. Its role is not only structural. It also shapes
+              the biological conversation between cells and the surrounding environment.
+            </p>
+            <ul>
+              <li><strong class="inline">Architecture:</strong> pore size, interconnectivity, and geometry control transport and cell movement.</li>
+              <li><strong class="inline">Mechanics:</strong> stiffness should match the target tissue closely enough to avoid failure or stress mismatch.</li>
+              <li><strong class="inline">Biochemistry:</strong> ligands, peptides, and loaded factors influence differentiation and healing quality.</li>
+              <li><strong class="inline">Biodegradation:</strong> the scaffold should disappear at a useful rate instead of staying as a permanent obstacle.</li>
+            </ul>
+          </div>
+
+               <div class="figure-card reveal">
+            <figure>
+              <div class="figure-frame">
+                <img alt="4D bioprinting stimuli-responsive material schematic" src="4d bioprinting image.png">
+              </div>
+              <figcaption>Stimuli-responsive 4D bioprinting strategies for smart, adaptive scaffolds and temporal control.</figcaption>
+            </figure>
+          </div>
+        </div>
+
+
+        <div class="panel reveal">
+          <h3>3D vs 4D bioprinting</h3>
+          <div class="comparison">
+            <div class="comparison-row">
+              <div class="label">Dimension</div>
+              <div><strong>3D Bioprinting</strong><br>Builds a biologically relevant structure layer by layer.</div>
+              <div><strong>4D Bioprinting</strong><br>Builds a structure that changes with time, stimulation, or biological interaction.</div>
+            </div>
+            <div class="comparison-row">
+              <div class="label">Behavior</div>
+              <div>Mainly static after fabrication.</div>
+              <div>Dynamic, adaptive, programmable, or self-morphing.</div>
+            </div>
+            <div class="comparison-row">
+              <div class="label">Control</div>
+              <div>Controls geometry and initial material placement.</div>
+              <div>Controls geometry plus future behavior such as swelling, folding, release, or stiffness change.</div>
+            </div>
+            <div class="comparison-row">
+              <div class="label">Clinical value</div>
+              <div>Useful for customized implants and cell-laden constructs.</div>
+              <div>Useful when healing requires staged signaling, interface repair, or adaptive fit to the defect.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <article class="feature-card reveal">
+            <h3>Limitations of traditional scaffolds</h3>
+            <p>Many classic scaffolds have fixed porosity, fixed chemistry, and fixed stiffness. They often cannot follow the changing requirements of tissue healing.</p>
+          </article>
+          <article class="feature-card reveal">
+            <h3>Why dynamic behavior matters</h3>
+            <p>Early healing may require soft, cell-friendly conditions, while later stages may need stronger mechanical support and more mineralization.</p>
+          </article>
+          <article class="feature-card reveal">
+            <h3>Why osteochondral repair is difficult</h3>
+            <p>Cartilage and bone are neighboring tissues, but they need very different biological and mechanical environments, making one-material solutions weak.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+ <article class="figure-card reveal">
+            <figure>
+              <div class="figure-frame">
+                <img src="osteochondral.jpg" alt="osteochondral">
+              </div>
+            </figure>
+          </article>
+        </div>
+      </div>
+    <section id="materials">
+      <div class="section-inner">
+        <div class="section-heading reveal">
+          <div>
+            <div class="pill">Materials Used</div>
+            <h2>Biomaterials, bioinks, polymers, and stimuli-responsive systems</h2>
+          </div>
+          <p>Material choice determines printability, cell compatibility, degradation profile, mechanical strength, shape-change behavior, and signal delivery capacity.</p>
+        </div>
+
+        <div class="grid-4">
+          <article class="feature-card reveal">
+            <h3>Hydrogel biomaterials</h3>
+            <p>GelMA, alginate, collagen, fibrin, hyaluronic acid, and chitosan create a water-rich environment similar to extracellular matrix. They are useful for cell-laden cartilage and soft tissue regions.</p>
+          </article>
+          <article class="feature-card reveal">
+            <h3>Structural polymers</h3>
+            <p>PCL, PLA, PLGA, and PEG-based systems improve shape stability and mechanical support. They are often paired with hydrogels for bone-cartilage scaffolds.</p>
+          </article>
+          <article class="feature-card reveal">
+            <h3>Bioactive ceramics</h3>
+            <p>Hydroxyapatite, beta-TCP, and bioactive glass improve osteoconductivity, mineralization, and bone integration in the lower scaffold layer.</p>
+          </article>
+          <article class="feature-card reveal">
+            <h3>Smart biomaterials</h3>
+            <p>Stimuli-responsive materials change swelling, permeability, stiffness, or shape when exposed to pH, temperature, hydration, enzymes, light, magnetic fields, or mechanical loading.</p>
+          </article>
+        </div>
+
+        <div class="split">
+          <article class="panel reveal">
+            <h3>What is bioink?</h3>
+            <p>
+              Bioink is the printable formulation used in bioprinting. It can contain living cells, hydrogel precursors,
+              polymers, growth factors, nanoparticles, crosslinkers, and nutrients. The goal is to protect cells during
+              printing while still forming a stable scaffold after deposition.
+            </p>
+            <ul>
+              <li><strong class="inline">Biological role:</strong> keeps cells viable and provides adhesion sites or matrix-like cues.</li>
+              <li><strong class="inline">Printing role:</strong> flows through the nozzle but recovers shape after extrusion.</li>
+              <li><strong class="inline">Stabilization role:</strong> crosslinks using ions, light, enzymes, temperature, or chemical reactions.</li>
+              <li><strong class="inline">4D role:</strong> may swell, fold, release signals, or change stiffness after printing.</li>
+            </ul>
+          </article>
+
+          <article class="panel reveal">
+            <h3>Types of bioink</h3>
+            <ul>
+              <li><strong class="inline">Natural bioinks:</strong> collagen, gelatin, GelMA, alginate, fibrin, silk, and hyaluronic acid.</li>
+              <li><strong class="inline">Synthetic bioinks:</strong> PEGDA, Pluronic-based support inks, and engineered polymer networks.</li>
+              <li><strong class="inline">Composite bioinks:</strong> hydrogel plus ceramic particles, nanoclay, graphene oxide, fibers, or microspheres.</li>
+              <li><strong class="inline">Cell-laden bioinks:</strong> include stem cells, chondrocytes, osteoblasts, endothelial cells, or mixed cell populations.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="split">
+          <article class="panel reveal">
+            <h3>What scientists look for in a material system</h3>
+            <ul>
+              <li><strong class="inline">Printability:</strong> must maintain shape after deposition.</li>
+              <li><strong class="inline">Cytocompatibility:</strong> should protect cells during printing and culture.</li>
+              <li><strong class="inline">Mechanical fit:</strong> cartilage wants flexibility; bone wants more stiffness and mineral support.</li>
+              <li><strong class="inline">Controlled degradation:</strong> too fast causes collapse, too slow can block remodeling.</li>
+              <li><strong class="inline">Biofunctionality:</strong> should support signaling molecules, matrix deposition, vascular entry, or immune control.</li>
+            </ul>
+            <div class="tag-list">
+              <span class="tag">GelMA</span>
+              <span class="tag">Alginate</span>
+              <span class="tag">Collagen</span>
+              <span class="tag">Hyaluronic acid</span>
+              <span class="tag">PCL</span>
+              <span class="tag">PLGA</span>
+              <span class="tag">Hydroxyapatite</span>
+              <span class="tag">Nanoclay</span>
+              <span class="tag">Thermoresponsive gels</span>
+            </div>
+          </article>
+
+          <article class="figure-card reveal">
+            <figure>
+              <div class="figure-frame">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/29/Human_hyaline_cartilage_tissue.jpg" alt="Human hyaline cartilage histology image">
+              </div>
+              <figcaption>Histology view of cartilage tissue, useful for understanding matrix-rich environments targeted by hydrogel bioinks. Source: <a href="https://commons.wikimedia.org/wiki/File:Human_hyaline_cartilage_tissue.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>.</figcaption>
+            </figure>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="design">
+      <div class="section-inner">
+        <div class="section-heading reveal">
+          <div>
+            <div class="pill">Design &amp; Fabrication</div>
+            <h2>Correct workflow: biomaterial selection, Rhino design, topology optimization, ANSYS, then printing</h2>
+          </div>
+          <p>A scaffold should be designed in the same order it will be judged: biological need first, material behavior second, geometry third, simulation validation fourth, and fabrication last.</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="panel reveal">
+            <h3>1. Define the biological target</h3>
+            <p>Before opening CAD software, define the clinical and biological problem.</p>
+            <ul>
+              <li>Defect type: bone, cartilage, osteochondral, skin, nerve, or vascular tissue.</li>
+              <li>Required cell behavior: adhesion, migration, proliferation, differentiation, or matrix formation.</li>
+              <li>Mechanical target: soft cartilage-like support, stiff bone-like support, or a graded interface.</li>
+              <li>Healing time: scaffold degradation should match the rate of new tissue formation.</li>
+            </ul>
+          </article>
+
+          <article class="panel reveal">
+            <h3>2. Select biomaterial and bioink</h3>
+            <p>The material decision controls both biology and fabrication.</p>
+            <ul>
+              <li>Use hydrogels such as GelMA, collagen, alginate, or hyaluronic acid for cell-rich soft regions.</li>
+              <li>Use PCL, PLA, PLGA, or ceramic-filled composites for stronger bone-facing regions.</li>
+              <li>Use cell-laden bioink when living cells are printed directly inside the scaffold.</li>
+              <li>Use stimuli-responsive bioink when the scaffold must swell, fold, release cues, or change stiffness over time.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="grid-2">
+          <article class="panel reveal">
+            <h3>3. Geometry design in Rhino</h3>
+            <p>Rhinoceros (Rhino) is used to create the external scaffold shape and the internal architecture.</p>
+            <ul>
+              <li>Create the defect-matched outer shape: cylinder, wedge, anatomical patch, or patient-specific geometry.</li>
+              <li>Add internal pores using lattice, grid, gyroid, honeycomb, or gradient structures.</li>
+              <li>Control pore size, strut thickness, pore interconnectivity, and layer height.</li>
+              <li>Keep the mesh watertight so it can be exported cleanly for simulation and printing.</li>
+            </ul>
+          </article>
+ <article class="figure-card reveal">
+            <figure>
+              <div class="figure-frame">
+                <img src="3d bone.png" alt="3D bone scaffold design">
+              </div>
+              <figcaption>3D model of a bone scaffold design, illustrating the internal architecture and pore structure. Source: <a href="https://commons.wikimedia.org/wiki/File:3D_bone_scaffold.png" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>.</figcaption>
+            </figure>
+          </article>
+        </div>
+      </div>
+          <article class="panel reveal">
+            <h3>4. Scaffold architecture types</h3>
+            <ul>
+              <li><strong class="inline">Monophasic scaffold:</strong> one material and one architecture throughout the construct.</li>
+              <li><strong class="inline">Biphasic scaffold:</strong> two layers, often a soft cartilage layer and a stronger bone layer.</li>
+              <li><strong class="inline">Triphasic scaffold:</strong> cartilage, interface, and bone regions are separated more clearly.</li>
+              <li><strong class="inline">Gradient scaffold:</strong> porosity, stiffness, material content, or biofactor loading changes gradually from one region to another.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="grid-2">
+          <article class="panel reveal">
+            <h3>5. Topology optimization</h3>
+            <p>
+              Topology optimization is used after the basic scaffold design is created. It helps remove unnecessary
+              material while keeping strength, stiffness, and load transfer within safe limits. For bone scaffolds, this
+              is especially useful because high porosity helps cell ingrowth, but too much porosity can weaken the implant.
+            </p>
+            <ul>
+              <li>Set design space: the scaffold volume that is allowed to change.</li>
+              <li>Set non-design space: surfaces, fixation zones, or regions that must remain unchanged.</li>
+              <li>Apply loading and boundary conditions based on the target tissue site.</li>
+              <li>Optimize for lightweight structure, controlled stress distribution, and useful pore pathways.</li>
+            </ul>
+          </article>
+
+          <article class="panel reveal">
+            <h3>6. ANSYS simulation and validation</h3>
+            <p>
+              ANSYS is used to test the scaffold virtually before fabrication. It can predict whether the design will
+              survive compression, bending, shear, swelling, or repeated mechanical loading.
+            </p>
+            <ul>
+              <li><strong class="inline">Static structural analysis:</strong> checks stress, strain, and deformation.</li>
+              <li><strong class="inline">Compression analysis:</strong> estimates stiffness and load-bearing ability.</li>
+              <li><strong class="inline">Fatigue analysis:</strong> predicts behavior under repeated joint movement.</li>
+              <li><strong class="inline">Fluid or diffusion analysis:</strong> studies nutrient flow, permeability, and pore connectivity.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="grid-2">
+          <article class="panel reveal">
+            <h3>7. Export for fabrication</h3>
+            <p>After Rhino modeling, topology optimization, and ANSYS checking, export the corrected model for printing.</p>
+            <ul>
+              <li>Use STL, OBJ, or 3MF for geometry.</li>
+              <li>Use separate files or color/material maps for biphasic, triphasic, or gradient scaffolds.</li>
+              <li>Check mesh errors, wall thickness, unsupported regions, and minimum printable strut size.</li>
+              <li>Choose slicing settings based on nozzle diameter, layer height, print speed, temperature, and crosslinking method.</li>
+            </ul>
+          </article>
+
+          <article class="panel reveal">
+            <h3>8. 3D bioprinting</h3>
+            <p>The validated design is fabricated layer by layer using the selected biomaterial or bioink.</p>
+            <ul>
+              <li>Extrusion bioprinting is common for hydrogel and cell-laden bioinks.</li>
+              <li>Light-based printing offers higher resolution for photocrosslinkable materials.</li>
+              <li>Hybrid printing can combine a strong polymer frame with a soft cell-laden hydrogel phase.</li>
+              <li>Crosslinking stabilizes the scaffold using ions, UV/visible light, heat, enzymes, or chemical reactions.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="grid-2">
+          <article class="panel reveal">
+            <h3>9. 4D activation</h3>
+            <p>In 4D bioprinting, the printed construct changes after fabrication because time and stimulus are part of the design.</p>
+            <ul>
+              <li>Temperature can trigger gelation or shape-memory recovery.</li>
+              <li>pH can trigger swelling, degradation, or drug release.</li>
+              <li>Hydration can open pores, unfold structures, or improve defect fitting.</li>
+              <li>Enzymes can trigger staged degradation and release of biological signals.</li>
+            </ul>
+          </article>
+
+          <article class="panel reveal">
+            <h3>Final design logic</h3>
+            <div class="grid-3">
+              <div class="feature-card">
+                <h3>Rhino</h3>
+                <p>Creates accurate scaffold geometry and pore architecture.</p>
+              </div>
+              <div class="feature-card">
+                <h3>Optimization + ANSYS</h3>
+                <p>Improves strength-to-porosity balance and checks mechanical safety.</p>
+              </div>
+              <div class="feature-card">
+                <h3>3D/4D Printing</h3>
+                <p>Fabricates the scaffold and activates smart time-dependent behavior.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <article class="panel reveal">
+          <h3>How to download and install Rhinoceros (Rhino)</h3>
+          <ol>
+            <li><strong>Visit the official website:</strong> Go to <a href="https://www.rhino3d.com/" target="_blank">rhino3d.com</a></li>
+            <li><strong>Download the trial:</strong> Click "Download" to get the trial of Rhino for Windows or Mac.</li>
+            <li><strong>Install the software:</strong> Run the installer and follow the on-screen instructions.</li>
+            <li><strong>Activate your license:</strong> Create or sign in to a Rhino account.</li>
+            <li><strong>Start modeling:</strong> Build scaffold geometry, then export it for simulation and printing.</li>
+          </ol>
+        </article>
+
+        <article class="panel reveal">
+          <h3>Upload your Rhino modeling video</h3>
+          <div class="video-upload-section">
+            <input type="file" id="rhinoVideoUpload" accept="video/*" class="video-input">
+            <label for="rhinoVideoUpload" class="video-upload-label">
+              <span class="upload-icon">File</span>
+              <span>Click to select a video file (MP4, WebM, or MOV)</span>
+            </label>
+            <video id="rhinoVideoPlayer" controls class="uploaded-video" style="display:none;">
+              Your browser does not support the video tag.
+            </video>
+            <p class="video-caption">Selected video will appear here after upload.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="mechanism">
+      <div class="section-inner">
+        <div class="section-heading reveal">
+          <div>
+            <div class="pill">Working Mechanism</div>
+            <h2>How spatiotemporal control guides tissue formation</h2>
+          </div>
+          <p>Spatiotemporal control means delivering the right signal at the right location and at the right stage of healing.</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="panel reveal">
+            <h3>Spatial control</h3>
+            <p>
+              Spatial control determines where different materials, cells, drugs, and cues are placed inside the
+              scaffold. For osteochondral repair, cartilage-related signals should dominate near the surface, while
+              osteogenic and vascular-supportive signals belong deeper in the bone-facing region.
+            </p>
+            <p>
+              Spatial organization also includes pore orientation, anisotropy, stiffness patterning, and region-specific
+              degradation. This prevents one tissue program from overpowering another.
+            </p>
+          </article>
+
+          <article class="panel reveal">
+            <h3>Temporal control</h3>
+            <p>
+              Temporal control manages when the scaffold changes or releases signals. For example, an early release of
+              anti-inflammatory agents can calm the injury environment, followed by staged release of chondrogenic or
+              osteogenic factors as healing progresses.
+            </p>
+            <p>
+              This is one of the biggest advantages of 4D systems. Instead of a one-time material placement, the
+              scaffold becomes an active participant in regeneration.
+            </p>
+          </article>
+        </div>
+
+        <div class="grid-4">
+          <article class="feature-card reveal">
+            <h3>pH response</h3>
+            <p>Materials can swell, degrade faster, or release cargos differently in acidic or healing-associated microenvironments.</p>
+          </article>
+          <article class="feature-card reveal">
+            <h3>Temperature response</h3>
+            <p>Thermoresponsive polymers can gel at body temperature, changing shape or mechanical behavior after implantation.</p>
+          </article>
+          <article class="feature-card reveal">
+            <h3>Hydration response</h3>
+            <p>Water uptake can trigger expansion, unfolding, pore opening, or controlled shape morphing in smart hydrogel systems.</p>
+          </article>
+          <article class="feature-card reveal">
+            <h3>Mechanical stress response</h3>
+            <p>Dynamic loading can influence matrix synthesis, stiffness adaptation, and mechanotransduction pathways that push cells toward functional tissue formation.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="applications">
+      <div class="section-inner">
+        <div class="section-heading reveal">
+          <div>
+            <div class="pill">Applications</div>
+            <h2>Osteochondral repair first, then broader regenerative uses</h2>
+          </div>
+          <p>The osteochondral unit is a classic example of why one scaffold must support multiple tissue behaviors at once.</p>
+        </div>
+
+        <div class="split">
+          <article class="panel reveal">
+            <h3>Osteochondral repair</h3>
+            <p>
+              Osteochondral defects involve both articular cartilage and the underlying subchondral bone. Cartilage is
+              smooth, hydrated, and avascular. Bone is mineralized, vascularized, and mechanically stronger. Because
+              these tissues differ so much, a successful scaffold often uses layered or graded design.
+            </p>
+            <ul>
+              <li><strong class="inline">Cartilage layer:</strong> softer hydrogel, high water content, chondrogenic signals, lower stiffness.</li>
+              <li><strong class="inline">Interface zone:</strong> gradual transition in porosity, biochemical content, and mechanics.</li>
+              <li><strong class="inline">Bone layer:</strong> stronger support, higher mineral content, osteogenic factors, vascular entry support.</li>
+            </ul>
+            <p>
+              A 4D scaffold can improve fit to irregular defects, deliver layered signals over time, and encourage better
+              integration between regenerated cartilage and bone.
+            </p>
+          </article>
+
+             <article class="figure-card reveal">
+            <figure>
+              <div class="figure-frame">
+                <img alt="Histology of articular cartilage zones" src="4d.image.jpg">
+              </div>
+              <figcaption>Histology of articular cartilage zones showing depth-dependent structure relevant to osteochondral scaffold design. Source: <a href="https://commons.wikimedia.org/wiki/File:Histology_of_articular_cartilage_zones.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>.</figcaption>
+            </figure>
+          </article>
+        </div>
+
+        <div class="grid-3">
+          <article class="feature-card reveal">
+            <h3>Bone regeneration</h3>
+            <p>Smart scaffolds can deliver osteogenic factors, support mineral deposition, and promote vascular ingrowth in large bone defects.</p>
+          </article>
+          <article class="feature-card reveal">
+            <h3>Cartilage engineering</h3>
+            <p>Hydrated bioinks and chondrogenic signaling can help preserve the rounded cell phenotype and improve cartilage matrix formation.</p>
+          </article>
+          <article class="feature-card reveal">
+            <h3>Other applications</h3>
+            <p>Wound healing, vascular grafts, nerve guides, tendon-bone interfaces, and soft tissue reconstruction can also benefit from responsive scaffolds.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="research">
+      <div class="section-inner">
+        <div class="section-heading reveal">
+          <div>
+            <div class="pill">Research Section</div>
+            <h2>Research-style synthesis for biofunctional scaffold performance</h2>
+          </div>
+          <p>This section is written in an abstract-like teaching format so learners can connect terms such as markers, growth factors, angiogenesis, and immune control to actual regenerative outcomes.</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="panel reveal">
+            <h3>Background and objectives</h3>
+            <p>
+              Osteochondral repair remains difficult because cartilage has low self-healing capacity and subchondral bone
+              remodeling must occur in a coordinated way. The core objective of a 4D bioprinted biofunctional scaffold
+              is to produce a defect-specific construct that provides structural support, region-specific biological
+              cues, and time-dependent activation of repair pathways.
+            </p>
+            <p>
+              A typical research goal is to evaluate whether a gradient or biphasic scaffold can improve chondrogenesis,
+              osteogenesis, integration, vascular support, and inflammation control compared with static or uniform
+              scaffold systems.
+            </p>
+          </article>
+
+          <article class="panel reveal">
+            <h3>Methods often used</h3>
+            <ul>
+              <li>CAD-based design of layered or gradient osteochondral scaffolds.</li>
+              <li>Printing of hydrogel and polymer phases with cells or bioactive payloads.</li>
+              <li>Mechanical testing, swelling studies, and stimulus-response characterization.</li>
+              <li>Cell viability and differentiation analysis using histology, PCR, or immunostaining.</li>
+              <li>Marker tracking for cartilage and bone pathways over time.</li>
+              <li>Animal defect studies to assess integration, repair tissue quality, and inflammatory response.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="panel reveal">
+          <h3>Markers and biological interpretation</h3>
+          <div class="grid-4">
+            <div class="feature-card">
+              <h3>SOX9</h3>
+              <p>SOX9 is a key transcription factor for chondrogenesis. Higher SOX9 expression usually indicates stronger cartilage lineage commitment.</p>
+            </div>
+            <div class="feature-card">
+              <h3>COL2A1</h3>
+              <p>COL2A1 encodes type II collagen, a hallmark of hyaline cartilage matrix. It is a strong sign that cartilage-like tissue is forming.</p>
+            </div>
+            <div class="feature-card">
+              <h3>RUNX2</h3>
+              <p>RUNX2 is strongly associated with osteogenic differentiation. It helps indicate bone-forming activity in the lower scaffold region.</p>
+            </div>
+            <div class="feature-card">
+              <h3>ALP</h3>
+              <p>Alkaline phosphatase is an early osteogenic marker linked to mineralization readiness and bone maturation processes.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="split">
+          <article class="panel reveal">
+            <h3>Growth factor logic</h3>
+            <p>
+              TGF-beta family members are widely used to support chondrogenic differentiation, especially in the upper
+              scaffold zone where cartilage regeneration is desired. Bone morphogenetic proteins, commonly abbreviated
+              BMPs, help stimulate osteogenesis and matrix mineralization in deeper regions.
+            </p>
+            <p>
+              In a spatiotemporal design, these factors are not simply mixed everywhere. Instead, they are loaded into
+              selected compartments, nanoparticles, microspheres, or responsive layers so they are released with better
+              control. This reduces signal interference and better mimics tissue-specific healing sequences.
+            </p>
+          </article>
+
+          <article class="panel reveal">
+            <h3>Angiogenesis and inflammation control</h3>
+            <p>
+              Bone repair benefits from angiogenesis because blood vessels deliver oxygen, nutrients, progenitor cells,
+              and remodeling factors. Therefore, the bone-facing region may encourage vascular invasion or release
+              pro-angiogenic cues in a controlled manner.
+            </p>
+            <p>
+              At the same time, excessive inflammation can damage repair quality. Immunomodulatory scaffold design aims
+              to reduce destructive inflammatory signaling and promote a more regenerative immune response. This is one
+              reason modern scaffold research increasingly includes macrophage behavior and cytokine balance as outcome
+              measures.
+            </p>
+          </article>
+        </div>
+
+        <article class="panel reveal">
+          <h3>Research-style conclusion</h3>
+          <p>
+            Overall, the evidence pattern described in the literature suggests that 4D bioprinted biofunctional
+            scaffolds can improve osteochondral repair by combining defect-matched architecture, region-specific
+            mechanics, cell-friendly matrices, and staged biochemical signaling. Higher SOX9 and COL2A1 support
+            successful cartilage formation, while RUNX2 and ALP support osteogenic progression. When this is paired with
+            controlled TGF-beta and BMP delivery, balanced angiogenesis, and reduced inflammatory stress, the scaffold
+            becomes more than a passive implant. It becomes a timed regenerative system.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="advanced">
+      <div class="section-inner">
+        <div class="section-heading reveal">
+          <div>
+            <div class="pill">Advanced Concepts</div>
+            <h2>Where 4D scaffold technology becomes truly smart</h2>
+          </div>
+          <p>These ideas move beyond simple structure and into adaptive, therapeutic biomaterial systems.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="feature-card reveal">
+            <h3>Shape-morphing scaffolds</h3>
+            <p>These constructs can unfold, curl, compact, or expand after implantation. That behavior can improve minimally invasive delivery or match irregular defect geometry.</p>
+          </article>
+          <article class="feature-card reveal">
+            <h3>Growth factor delivery</h3>
+            <p>Advanced designs use layered release profiles, microparticles, or responsive carriers so signals appear in a therapeutic sequence rather than all at once.</p>
+          </article>
+          <article class="feature-card reveal">
+            <h3>Immunomodulation</h3>
+            <p>Instead of ignoring the immune system, modern scaffold design actively shapes it to reduce chronic inflammation and improve constructive remodeling.</p>
+          </article>
+        </div>
+
+        <div class="panel reveal">
+          <h3>What makes these systems powerful</h3>
+          <p>
+            The real strength of 4D bioprinting is integration. A scaffold can combine geometry, mechanics, time-based
+            activation, biochemical delivery, and cell interaction into a single platform. In practical terms, that
+            means the printed object does not just sit inside the defect. It performs a sequence of jobs during healing.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="simulation">
+      <div class="section-inner">
+        <div class="section-heading reveal">
+          <div>
+            <div class="pill">Simulation &amp; Validation</div>
+            <h2>Topology optimization and ANSYS before final bioprinting</h2>
+          </div>
+          <p>Simulation checks whether the scaffold design has the right balance of porosity, strength, permeability, and deformation before expensive printing or biological testing begins.</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="simulation-card reveal">
+            <h3>Topology optimization workflow</h3>
+            <p>
+              Topology optimization starts from a design space and removes material where it is not needed. In scaffold
+              engineering, it helps create lightweight porous structures that still carry load and leave pathways for
+              cell migration, nutrient movement, and vascular ingrowth.
+            </p>
+            <ul>
+              <li>Import the Rhino scaffold or simplified design space.</li>
+              <li>Apply expected compression, bending, or joint-contact loads.</li>
+              <li>Set limits for minimum strut thickness and required porosity.</li>
+              <li>Export the optimized geometry for smoothing, remeshing, and print preparation.</li>
+            </ul>
+          </article>
+
+          <article class="simulation-card reveal">
+            <h3>ANSYS analysis workflow</h3>
+            <p>
+              ANSYS is used after CAD modeling and optimization to verify the scaffold mechanically and, when needed,
+              simulate fluid movement through pores. This step helps decide whether the design is strong enough and
+              whether the pore network supports transport.
+            </p>
+            <ul>
+              <li>Import STL, STEP, or mesh geometry.</li>
+              <li>Assign biomaterial properties such as elastic modulus, Poisson ratio, and density.</li>
+              <li>Apply boundary conditions matching the defect site.</li>
+              <li>Review stress concentration, deformation, safety factor, permeability, and strain distribution.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="grid-2">
+          <article class="simulation-card reveal">
+            <h3>Rhinoceros demonstration</h3>
+            <div class="video-shell">
+              <video controls poster="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 960 540'><rect width='960' height='540' fill='%23e9f9fb'/><circle cx='480' cy='270' r='84' fill='%230f5ea8'/><polygon points='455,225 455,315 535,270' fill='white'/><text x='280' y='420' font-family='Arial' font-size='34' fill='%23083f73'>3D Scaffold for Bioprinting with Rhinoceros</text></svg>">
+                <source src="3D Scaffold for Bioprinting with Rhinoceros.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+            </div>
+            <p class="video-caption">Use this video to show Rhino scaffold modeling before optimization and ANSYS checking.</p>
+          </article>
+
+          <article class="simulation-card reveal">
+            <h3>Correct order for a validated scaffold</h3>
+            <div class="comparison">
+              <div class="comparison-row">
+                <div class="label">Step</div>
+                <div><strong>Design output</strong></div>
+                <div><strong>Why it matters</strong></div>
+              </div>
+              <div class="comparison-row">
+                <div class="label">Rhino</div>
+                <div>External shape and porous architecture.</div>
+                <div>Creates the scaffold geometry.</div>
+              </div>
+              <div class="comparison-row">
+                <div class="label">Optimization</div>
+                <div>Improved material distribution.</div>
+                <div>Balances porosity and mechanical performance.</div>
+              </div>
+              <div class="comparison-row">
+                <div class="label">ANSYS</div>
+                <div>Stress, strain, deformation, and flow results.</div>
+                <div>Validates the design before fabrication.</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="virtual-lab">
+      <div class="section-inner">
+        <div class="section-heading reveal">
+          <div>
+            <div class="pill">Interactive Learning</div>
+            <h2>Virtual Lab: Learn by Doing</h2>
+          </div>
+          <p>Step into our interactive virtual laboratory where you can learn wet lab fundamentals, experiment with bioinks, scaffold fabrication techniques, and cellular processes from the ground up. No experience necessary—build your skills through hands-on simulations.</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="feature-card reveal">
+            <h3>🧪 Wet Lab Basics</h3>
+            <p>Learn fundamental laboratory techniques including sterilization, pipetting, sample preparation, cell culture fundamentals, and proper handling of biomaterials. Start from scratch with guided step-by-step tutorials.</p>
+            <ul>
+              <li>Microscopy and cell observation</li>
+              <li>Laboratory safety and best practices</li>
+              <li>Measuring and mixing protocols</li>
+              <li>Culture maintenance techniques</li>
+            </ul>
+          </article>
+
+          <article class="feature-card reveal">
+            <h3>🖨️ Bioprinting Fundamentals</h3>
+            <p>Understand how to design, prepare, and print bioinks. Learn the relationship between ink composition, printer settings, and scaffold properties. Experiment with different parameters to see real-time results.</p>
+            <ul>
+              <li>Bioink composition and properties</li>
+              <li>Printer calibration and setup</li>
+              <li>Print parameter optimization</li>
+              <li>Post-processing and crosslinking</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="panel reveal">
+          <h3>What You'll Learn in the Virtual Lab</h3>
+          <p>
+            Our comprehensive virtual lab environment guides you through real laboratory workflows. You'll learn how to handle biological materials safely, understand the chemistry behind bioinks, practice precise measurement techniques, and see immediate visual feedback on your decisions. Each module builds on the previous one, starting from basic concepts and progressing to complex scaffold design and cell integration. No mistakes are permanent—experiment freely and learn from each attempt.
+          </p>
+          <div style="margin-top: 1.5rem;">
+            <a href="virtual-lab.html" class="button primary">🚀 Launch Virtual Lab</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="media">
+      <div class="section-inner">
+        <div class="section-heading reveal">
+          <div>
+            <div class="pill">Media Section</div>
+            <h2>Video library and image gallery</h2>
+          </div>
+          <p>Use this zone for guided learning, demonstrations, and visual reinforcement. The embeds below are easy to replace with your preferred educational media.</p>
+        </div>
+
+        <div class="video-grid">
+          <article class="media-card reveal">
+            <h3>4D Bioprinting - Part 1</h3>
+            <div class="video-shell">
+              <video controls poster="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 960 540'><rect width='960' height='540' fill='%23e9f9fb'/><circle cx='480' cy='270' r='84' fill='%230f5ea8'/><polygon points='455,225 455,315 535,270' fill='white'/><text x='280' y='420' font-family='Arial' font-size='34' fill='%23083f73'>4D Bioprinting - Part 1</text></svg>">
+                <source src="4D Bioprinting - Part 1.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+            </div>
+            <p class="video-caption">Suggested topic: introduction to 4D bioprinting, bioinks, and smart scaffold behavior.</p>
+          </article>
+
+          <article class="media-card reveal">
+            <h3>4D Bioprinting - Part 2</h3>
+            <div class="video-shell">
+              <video controls poster="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 960 540'><rect width='960' height='540' fill='%23e9f9fb'/><circle cx='480' cy='270' r='84' fill='%230f5ea8'/><polygon points='455,225 455,315 535,270' fill='white'/><text x='280' y='420' font-family='Arial' font-size='34' fill='%23083f73'>4D Bioprinting - Part 2</text></svg>">
+                <source src="4D Bioprinting - Part 2.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+            </div>
+            <p class="video-caption">Suggested topic: pore architecture, gradients, topology optimization, and structure-property relationships.</p>
+          </article>
+
+          <article class="media-card reveal">
+            <h3>4D Bioprinting - Part 3</h3>
+            <div class="video-shell">
+              <video controls poster="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 960 540'><rect width='960' height='540' fill='%23e9f9fb'/><circle cx='480' cy='270' r='84' fill='%230f5ea8'/><polygon points='455,225 455,315 535,270' fill='white'/><text x='280' y='420' font-family='Arial' font-size='34' fill='%23083f73'>4D Bioprinting - Part 3</text></svg>">
+                <source src="4D Bioprinting - Part 3.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+            </div>
+            <p class="video-caption">Suggested topic: ANSYS validation, advanced scaffold function, and future directions.</p>
+          </article>
+
+         
+          
+    </section>
+
+    <section id="future">
+      <div class="section-inner">
+        <div class="section-heading reveal">
+          <div>
+            <div class="pill">Conclusion &amp; Future Scope</div>
+            <h2>What learners should take away</h2>
+          </div>
+          <p>The field is moving from passive scaffolds toward responsive regenerative systems that are structurally precise and biologically intelligent.</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="panel reveal">
+            <h3>Conclusion</h3>
+            <p>
+              4D bioprinted biofunctional scaffolds are a major step forward in tissue engineering because they unite
+              structure, biology, and time. For osteochondral repair, this matters especially because cartilage and bone
+              do not heal in the same way or under the same conditions. A well-designed scaffold can separate these
+              needs while still connecting them into one healing strategy.
+            </p>
+          </article>
+
+          <article class="panel reveal">
+            <h3>Future scope</h3>
+            <p>
+              Future work will likely improve patient-specific modeling, real-time biosensing, programmable degradation,
+              cell-instructive immune control, and AI-assisted scaffold design. Better integration of CAD, bioprinting,
+              material science, and systems biology may eventually make truly personalized osteochondral repair more
+              clinically practical.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+           
+  <button class="to-top" id="toTop" aria-label="Back to top">&uarr;</button>
+
+  <script>
+    const progressBar = document.getElementById('progressBar');
+    const toTop = document.getElementById('toTop');
+    const revealItems = document.querySelectorAll('.reveal');
+    const navLinks = document.querySelectorAll('.nav a');
+    const sections = document.querySelectorAll('main section[id]');
+
+    function updateProgress() {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = progress + '%';
+      toTop.classList.toggle('show', scrollTop > 500);
+    }
+
+    function updateActiveLink() {
+      let currentId = '';
+      sections.forEach((section) => {
+        const offset = section.offsetTop - 120;
+        if (window.scrollY >= offset) {
+          currentId = section.id;
+        }
+      });
+
+      navLinks.forEach((link) => {
+        const isActive = link.getAttribute('href') === '#' + currentId;
+        link.classList.toggle('active', isActive);
+      });
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+
+    revealItems.forEach((item) => observer.observe(item));
+
+    window.addEventListener('scroll', () => {
+      updateProgress();
+      updateActiveLink();
+    });
+
+    window.addEventListener('load', () => {
+      updateProgress();
+      updateActiveLink();
+    });
+
+    toTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Video upload functionality for Rhino modeling section
+    const rhinoVideoUpload = document.getElementById('rhinoVideoUpload');
+    const rhinoVideoPlayer = document.getElementById('rhinoVideoPlayer');
+    
+    if (rhinoVideoUpload && rhinoVideoPlayer) {
+      rhinoVideoUpload.addEventListener('change', function(event) {
+        const file = event.target.files[0];
+        if (file) {
+          const fileURL = URL.createObjectURL(file);
+          rhinoVideoPlayer.src = fileURL;
+          rhinoVideoPlayer.style.display = 'block';
+          rhinoVideoPlayer.parentElement.querySelector('.video-caption').textContent = 'Now playing: ' + file.name;
+        }
+      });
+    }
+  </script>
+</body>
+</html>
+
+
+
+
